@@ -31,7 +31,7 @@ def load_checklist():
         status='published',published_on='2026-10-28',modified_on='2026-10-30',research_on='2026-10-28',intro=blocks(parts[0]),
         sections=[(parts[i],blocks(parts[i+1])) for i in range(1,len(parts),2)],sources=[],publisher='Primetime Medical Transportation')
 
-def load_planning_article(slug, seo_title, summary, research_on, published_on='2026-11-02', ai_disclosure=None, modified_on=None):
+def load_planning_article(slug, seo_title, summary, research_on, published_on='2026-11-02', ai_disclosure=None, modified_on=None, *, author=None):
     text = (Path(__file__).parent / 'content' / (slug + '.md')).read_text(encoding='utf-8')
     title, body = text.split('\n', 1)
     parts = re.split(r'^## (.+)$', body, flags=re.M)
@@ -39,7 +39,7 @@ def load_planning_article(slug, seo_title, summary, research_on, published_on='2
                 summary=summary, status='published', published_on=published_on,
                 research_on=research_on, intro=editorial_blocks(parts[0]),
                 sections=[(parts[i], editorial_blocks(parts[i+1])) for i in range(1, len(parts), 2)],
-                sources=[], publisher='Primetime Medical Transportation', ai_disclosure=ai_disclosure,
+                sources=[], publisher='Primetime Medical Transportation', ai_disclosure=ai_disclosure, author=author,
                 **({'modified_on': modified_on} if modified_on else {}))
 
 CODE_FENCE = re.compile(r'^```[a-zA-Z0-9]*\n([\s\S]*?)\n```[ \t]*$', re.M)
@@ -79,7 +79,11 @@ ARTICLES = (load_article(), load_checklist(),
     load_planning_article('model-pickup-access-as-a-report-about-a-route',
         'Model Pickup Access as a Report About a Route',
         'Track the route between a specific entrance and loading zone, and flag wheelchair pickup access reports that are stale or disagree.',
-        '2026-11-25', published_on='2026-11-25'))
+        '2026-11-25', published_on='2026-11-25'),
+    load_planning_article('houston-outpatient-procedure-ride-home',
+        'Ride Home After Outpatient Surgery in Houston',
+        'Plan a wheelchair or ambulatory ride after an outpatient procedure in Houston. Ask about the discharge escort, pickup entrance and return timing.',
+        '2026-12-01', published_on='2026-12-01', author='Jeremy Nwokorie'))
 
 def inline(text):
     # Deliberately small editorial syntax: emphasis, inline code and HTTPS links.
@@ -177,9 +181,14 @@ def render_articles(articles, document, write):
                         '<meta itemprop="name" content="'+escape(article['publisher'],quote=True)+'"></span>')
         if modified and article.get('publisher'):
             structured+='<meta itemprop="dateModified" content="'+modified+'">'
+        author=article.get('author')
+        if author:
+            structured+=('<span itemprop="author" itemscope itemtype="https://schema.org/Person">'
+                         '<meta itemprop="name" content="'+escape(author,quote=True)+'"></span>')
+        byline='Written by '+escape(author) if author else 'Published by Robert, CTO of Primetime Medical Transportation'
         body=('<section class="page-hero wrap article-hero"><a class="breadcrumb" href="/articles/">Articles /</a>'
               '<p class="eyebrow">RIDE PRIMETIME ARTICLES</p><h1>'+title+'</h1><p class="lead">'+summary+'</p>'
-              '<div class="article-meta"><p class="fine">Published by Robert, CTO of Primetime Medical Transportation</p>'
+              '<div class="article-meta"><p class="fine">'+byline+'</p>'
               '<p class="fine">Published <time datetime="'+published+'">'+published+'</time>. Research checked '+escape(article.get('research_on',article['published_on']))+'.'+update_note+'</p></div></section>'
               '<article class="section wrap prose article-prose"'+article_attributes+'>'+structured+intro+contents+sections+references+disclosure+'<p class="article-back"><a href="/articles/">Back to all articles <span aria-hidden="true">↗</span></a></p></article>')
         write(path,article_document(document,article.get('seo_title',article['title']),article['summary'],path,body))

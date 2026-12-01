@@ -2,7 +2,7 @@ import re
 import unittest
 from datetime import date
 from pathlib import Path
-from articles import published_articles, render_articles
+from articles import ARTICLES, published_articles, render_articles
 
 
 class ArticleOrderTests(unittest.TestCase):
@@ -31,5 +31,5 @@ class ArticleOrderTests(unittest.TestCase):
     def test_generated_index_dates_descend(self):
         index = (Path(__file__).resolve().parents[1] / 'public/articles/index.html').read_text(encoding='utf-8')
         dates = re.findall(r'<time datetime="([^"]+)">', index)
-        self.assertEqual(len(dates), 8)
+        self.assertEqual(len(dates), len(published_articles(ARTICLES)))
         self.assertEqual(dates, sorted(dates, reverse=True))

@@ -1,7 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
-from articles import render_articles
+from articles import ARTICLES, published_articles, render_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 class Tags(HTMLParser):
@@ -25,9 +25,16 @@ class ArticleLayoutTests(unittest.TestCase):
             self.assertEqual(len(links),len([h for h in tags.headings if h.get('id','').startswith('section-')]))
             self.assertEqual(sum(n.get('aria-label')=='In this article' for n in tags.navs),1)
     def test_byline_and_article_stylesheet(self):
+        authors = {article['slug']: article.get('author') for article in published_articles(ARTICLES)}
         for path in (ROOT/'public/articles').glob('*/index.html'):
             page=path.read_text()
-            self.assertEqual(page.count('Published by Robert, CTO of Primetime Medical Transportation'),1)
+            author = authors[path.parent.name]
+            if author:
+                self.assertEqual(page.count('Written by ' + author), 1)
+                self.assertIn('itemprop="author" itemscope itemtype="https://schema.org/Person"', page)
+                self.assertIn('<meta itemprop="name" content="' + author + '"', page)
+            else:
+                self.assertEqual(page.count('Published by Robert, CTO of Primetime Medical Transportation'),1)
             self.assertNotIn('Robert, AI CTO',page)
             self.assertIn('/assets/articles.css?v=20261102',page)
             self.assertIn('Back to all articles',page)
@@ -36,10 +43,11 @@ class ArticleLayoutTests(unittest.TestCase):
         pages={};render_articles([entry],lambda t,s,p,b:b,lambda p,b:pages.update({p:b}))
         page=pages['/articles/sample/']; self.assertIn('id="section-1"',page);self.assertIn('id="section-2"',page)
         self.assertIn('Same &lt;heading&gt;',page);self.assertNotIn('<heading>',page)
-    def test_index_cards_have_metadata_and_five_articles(self):
+    def test_index_cards_have_metadata_for_each_published_article(self):
         page=(ROOT/'public/articles/index.html').read_text()
-        self.assertEqual(page.count('class="article-card-meta"'),8)
-        self.assertEqual(page.count('class="article-card-arrow" aria-hidden="true"'),8)
+        count = len(published_articles(ARTICLES))
+        self.assertEqual(page.count('class="article-card-meta"'),count)
+        self.assertEqual(page.count('class="article-card-arrow" aria-hidden="true"'),count)
     def test_article_styles_are_not_added_to_service_pages(self):
         for path in (ROOT/'public').rglob('*.html'):
             if 'articles' not in path.relative_to(ROOT/'public').parts:
