@@ -83,7 +83,11 @@ ARTICLES = (load_article(), load_checklist(),
     load_planning_article('houston-outpatient-procedure-ride-home',
         'Ride Home After Outpatient Surgery in Houston',
         'Plan a wheelchair or ambulatory ride after an outpatient procedure in Houston. Ask about the discharge escort, pickup entrance and return timing.',
-        '2026-12-01', published_on='2026-12-01', author='Jeremy Nwokorie'))
+        '2026-12-01', published_on='2026-12-01', author='Jeremy Nwokorie'),
+    load_planning_article('booking-power-wheelchair-ride-houston',
+        'Booking a Power Wheelchair Ride in Houston',
+        'Know what to share about your power wheelchair, seating plan and pickup locations before arranging a private-pay Houston ride.',
+        '2026-12-02', published_on='2026-12-02', author='Jeremy Nwokorie'))
 
 def inline(text):
     # Deliberately small editorial syntax: emphasis, inline code and HTTPS links.
