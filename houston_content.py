@@ -6,13 +6,13 @@ They describe destinations, never a partnership or guaranteed route.
 
 CONTENT = {
     'service-areas-covered': (
-        'Transportation across Houston.', 'HOUSTON SERVICE AREA',
-        'Ride Primetime serves Houston with private-pay wheelchair and ambulatory transportation for planned, non-emergency trips. Citywide coverage and a confirmed reservation are different: each route, date and assistance need must fit the available schedule.',
+        'Wheelchair and ambulatory transportation in Houston and Bellaire', 'SERVICE AREAS',
+        'Find private-pay medical rides in Houston and Bellaire. Choose your area for local pickup information, wheelchair van options and help planning a return trip.',
         [
-            ('Start anywhere in Houston', 'Ask about pickups in north, south, east, west and central Houston, including southwest and southeast neighborhoods. Tell us both ends of the journey; our service is not limited to the three areas featured on the older website.'),
-            ('Medical Center and cross-town trips', 'For a Texas Medical Center visit, identify the building, department and requested arrival time. For appointments elsewhere in Houston, use the same complete-route planning process. Travel and return arrangements are agreed individually.'),
-            ('Confirm your trip arrangements', 'We review timing, wheelchair fit, boarding assistance and any companion before accepting a trip. Citywide service does not mean immediate dispatch, unlimited capacity or guaranteed pickup.'),
-            ('Bellaire and surrounding communities', 'Bellaire remains included in our service information. For a location outside Houston, call with the full route before making plans. A place mentioned in a historical coverage list is not a confirmed reservation.'),
+            ('Which pickups can I request?', 'We serve north, south, east, west and central Houston, as well as Bellaire. If your trip extends farther, call with both addresses so we can check the route before you make plans.'),
+            ('Which type of ride should I ask for?', 'Ask for wheelchair transportation if you travel in your chair. If you travel in a passenger seat, ask for an ambulatory ride and mention any walker, cane or boarding help you need.'),
+            ('Can I book a round trip or repeating visits?', 'Have the clinic address and check-in time ready. For dialysis or therapy, give us the dates you need. For a return after a procedure, ask the facility which exit to use and whom it requires to accompany you.'),
+            ('How do I check the fare and availability?', 'Call 713-423-4430 with the pickup ZIP, destination, date and return plan for a private-pay quote. Your ride is confirmed once you and our team agree on the price, pickup and assistance arrangements.'),
         ]),
     'services/ambulatory-transportation-nemt': (
         'Ambulatory rides for Houston appointments.', 'AMBULATORY TRANSPORTATION',
@@ -88,7 +88,7 @@ CONTENT = {
 }
 
 TITLES = {
-    'service-areas-covered': 'Houston-Wide Wheelchair and Ambulatory Transportation',
+    'service-areas-covered': 'Houston and Bellaire Medical Transportation Service Areas',
     'services/ambulatory-transportation-nemt': 'Houston Ambulatory Transportation for Appointments',
     'services/dialysis-and-reoccuring-transportation': 'Houston Dialysis and Recurring Appointment Transportation',
     'services/outpatient-transportation': 'Houston Outpatient and Day-Surgery Transportation',

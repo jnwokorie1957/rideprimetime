@@ -100,17 +100,58 @@ PAGE_TITLES.update(TITLES)
 def topic_links():
     return '<div class="location-links">'+''.join(f'<a href="{route(slug)}">{escape(label)}</a>' for slug,label in TOPICS)+'</div>'
 
+AREA_HUB = 'service-areas-covered'
+AREA_PATHS = {route(AREA_HUB), *(route(f'{AREA_HUB}/{key}') for key in LOCATIONS)}
+MEDICAID_CONTACTS = ('https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/'
+                    'nonemergency-medical-transportation-program/health-plan-transportation-contact-information')
+
 def location_links():
-    return '<nav class="location-links" aria-label="Related locations">'+''.join(f'<a href="{route("service-areas-covered/"+key)}">{escape(loc["name"])}</a>' for key,loc in LOCATIONS.items())+'</nav><p class="related-links"><a href="'+route('services/wheelchair-transportation')+'">Wheelchair service</a> · <a href="'+route('book-today')+'">Plan your trip</a> · <a href="'+route('faqs')+'">Booking questions</a></p>'
+    links = ''.join(f'<a href="{route(f"{AREA_HUB}/{key}")}">{escape(loc["name"])}</a>' for key, loc in LOCATIONS.items())
+    return f'<nav class="location-links" aria-label="Service area guides">{links}</nav>'
+
+def area_body(slug, title, desc, items):
+    is_hub = slug == AREA_HUB
+    breadcrumb = '<a class="breadcrumb" href="/">Home</a>'
+    if not is_hub:
+        breadcrumb += f' / <a class="breadcrumb" href="{route(AREA_HUB)}">Service areas</a>'
+    hero = (f'<section class="page-hero wrap">{breadcrumb}<h1>{escape(title)}</h1>'
+            f'<p class="lead">{escape(desc)}</p><div class="actions">'
+            '<a class="button" href="tel:+17134234430">Call 713-423-4430 for availability</a>'
+            f'<a class="button secondary" href="{BOOK}">Request a private-pay quote</a></div></section>')
+    guides = '<section class="section wrap prose"><h2>Choose your service area</h2>' + location_links() + '</section>'
+    details = ''.join(f'<article class="card"><h2>{escape(heading)}</h2><p>{escape(copy)}</p></article>'
+                      for heading, copy in items)
+    details = f'<section class="section wrap page-content" aria-label="Trip planning"><div class="cards">{details}</div></section>'
+    if is_hub:
+        return hero + guides + details
+
+    loc = LOCATIONS[slug.rsplit('/', 1)[-1]]
+    trip_path, trip_label = loc['trip_guide']
+    refs = [loc['source'], *loc.get('extra_sources', ()), *SOURCES.get(slug, ())]
+    links = ''.join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>' for label, url in refs)
+    resources = (f'<section class="section wrap prose"><h2>Local trip resources</h2>'
+                 f'<ul><li><a href="{route("services/" + trip_path)}">{escape(trip_label)}</a></li>{links}</ul></section>')
+    return hero + details + resources + guides
+
+def area_payment_guide():
+    return ('<section class="section wrap prose"><h2>Looking for a Medicaid-covered ride?</h2>'
+            '<p>Ride Primetime quotes these trips on a private-pay basis. If you want your Texas Medicaid plan '
+            'to arrange transportation, contact the plan before booking. Ask which transportation provider to use '
+            'and how to arrange the return ride.</p>'
+            f'<a class="text-link" href="{MEDICAID_CONTACTS}">Find your health plan’s transportation number</a></section>')
 CONTACT=route('lets-connect'); BOOK=route('book-today')
 def cta():return f'<div class="actions"><a class="button" href="tel:+17134234430">Call {PHONE} <span aria-hidden="true">↗</span></a><a class="button secondary" href="mailto:{EMAIL}">Email an inquiry</a></div><p class="fine">An inquiry is not a confirmed reservation. For a medical emergency, call 911.</p>'
 def header():
     return f'''<a class="skip" href="#main">Skip to content</a><div class="utility"><div class="wrap">PRIVATE-PAY HOUSTON TRANSPORTATION <a href="tel:+17134234430">{PHONE}</a></div></div><header><div class="wrap nav"><a class="brand" href="/" aria-label="Ride Primetime home"><img class="business-logo" src="/assets/ride-primetime-logo.png" width="399" height="206" alt="Primetime Medical Transportation"><span class="brand-accessible">Ride Primetime</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="{route('services')}">Services</a><a href="{route('service-areas-covered')}">Service area</a><a href="/our-vehicle/">Explore our vehicles</a>{article_link()}<a href="{route('what-we-stand-for')}">About</a><a href="{route('faqs')}">FAQs</a><a class="nav-contact" href="{CONTACT}">Contact us ↗</a></nav></div></header>'''
 def article_link():return '<a href="/articles/">Articles</a>' if published_articles(ARTICLES) else ''
 
-def footer():return f'''<section class="contact-band"><div class="wrap"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Let’s talk about your trip.</h2><p>Check availability, discuss your needs and get a private-pay quote.</p></div>{cta()}</div></section><footer><div class="wrap footer-grid"><div><a class="footer-brand" href="/">RIDE <b>PRIMETIME</b></a><p>Private-pay wheelchair and ambulatory transportation.<br>Houston-wide coverage · Trips confirmed individually</p></div><div><h3>Get in touch</h3><a href="tel:+17134234430">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><h3>Explore</h3>{article_link()}<a href="{BOOK}">Plan a ride</a><a href="/privacy-policy/">Privacy</a><a href="/sitemap/">All pages</a></div></div><div class="wrap footer-bottom">© 2026 Ride Primetime. <span>Non-emergency trips. Availability confirmed directly.</span></div></footer><script src="/assets/site.js" defer></script><script src="/assets/analytics.js?v=e07b81562862" defer></script>'''
+def footer(analytics_tag):return f'''<section class="contact-band"><div class="wrap"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Let’s talk about your trip.</h2><p>Check availability, discuss your needs and get a private-pay quote.</p></div>{cta()}</div></section><footer><div class="wrap footer-grid"><div><a class="footer-brand" href="/">RIDE <b>PRIMETIME</b></a><p>Private-pay wheelchair and ambulatory transportation.<br>Houston-wide coverage · Trips confirmed individually</p></div><div><h3>Get in touch</h3><a href="tel:+17134234430">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><h3>Explore</h3>{article_link()}<a href="{BOOK}">Plan a ride</a><a href="/privacy-policy/">Privacy</a><a href="/sitemap/">All pages</a></div></div><div class="wrap footer-bottom">© 2026 Ride Primetime. <span>Non-emergency trips. Availability confirmed directly.</span></div></footer><script src="/assets/site.js" defer></script>{analytics_tag}'''
 def document(title,description,path,body):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Ride Primetime</title><meta name="description" content="{escape(description,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><meta name="theme-color" content="#0964ca"><meta property="og:title" content="{escape(title,quote=True)} | Ride Primetime"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
+    analytics_tag = '<script src="/assets/analytics.js?v=e07b81562862" defer></script>'
+    # Follow the deployed templates: article and sitemap pages load the tag in the footer.
+    footer_tracking = path.startswith('/articles/') or path == '/sitemap/'
+    head_tag, footer_tag = ('', analytics_tag) if footer_tracking else (analytics_tag, '')
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Ride Primetime</title><meta name="description" content="{escape(description,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><meta name="theme-color" content="#0964ca"><meta property="og:title" content="{escape(title,quote=True)} | Ride Primetime"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{head_tag}</head><body>{header()}<main id="main">{body}</main>{footer(footer_tag)}</body></html>'''
 def write(path,html):
     p=PUBLIC/path.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf-8')
 def cards(items):return '<div class="cards">'+''.join(f'<article class="card"><span class="card-number">{n:02}</span><h2>{escape(t)}</h2><p>{escape(s)}</p></article>' for n,(t,s) in enumerate(items,1))+'</div>'
@@ -126,14 +167,11 @@ for slug,title,kicker,desc,items in PAGES:
         body += '<section class="section wrap page-content"><div class="area-grid"><div class="hero-art vehicle-photo"><img src="/assets/ride-primetime-ramp.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Rear of the Ride Primetime van with its access ramp extended and a wheelchair beside it"></div><div><p class="eyebrow">OUR WHEELCHAIR-ACCESSIBLE VAN</p><h2>Plan a ride that fits.</h2><p>Discuss your wheelchair dimensions, boarding needs and any accompanying passenger before booking. Equipment fit and the assistance needed for your trip are confirmed directly.</p></div></div></section>'
     if slug == "services":
         body+=f'<section class="section wrap page-content"><h2>Explore trip options</h2>{service_cards()}</section>'
-    if slug.startswith('service-areas-covered'):
-        loc=LOCATIONS.get(slug.rsplit('/',1)[-1],{})
-        source=loc.get('source')
-        note=f'<p class="fine">Local reference: <a href="{source[1]}">{escape(source[0])}</a>. Geographic context does not establish a business affiliation or guaranteed availability.</p>' if source else ''
-        body+=f'<section class="wrap section prose"><h2>Explore local trip planning</h2>{location_links()}{note}</section>'
+    if path in AREA_PATHS:
+        body = area_body(slug, title, desc, items) + area_payment_guide()
     if slug.startswith('services') or slug == 'service-areas-covered':
         body+=f'<section class="section wrap prose"><h2>Plan your next step</h2>{topic_links()}<p><a href="{BOOK}">Request availability and a private-pay quote</a></p></section>'
-    if slug in SOURCES:
+    if slug in SOURCES and path not in AREA_PATHS:
         refs=''.join(f'<li><a href="{url}">{escape(label)}</a></li>' for label,url in SOURCES[slug])
         body+=f'<section class="wrap prose section"><h2>Official destination information</h2><ul>{refs}</ul><p class="fine">Checked October 20, 2026. Confirm current instructions with the facility. These links do not imply affiliation or guaranteed transportation availability.</p></section>'
     write(path,document(PAGE_TITLES.get(slug,title),desc,path,body))
@@ -146,6 +184,10 @@ article_sitemap_link='<li><a href="/articles/">Articles</a></li>' if published_a
 links=''.join(f'<li><a href="{route(s)}">{escape(PAGE_TITLES.get(s,t))}</a></li>' for s,t,*_ in PAGES)
 write('/sitemap/',document('All pages','Browse Ride Primetime service and contact information.','/sitemap/',f'<section class="page-hero wrap"><p class="eyebrow">EXPLORE</p><h1>Find your next step.</h1></section><section class="section wrap prose"><ul class="site-map"><li><a href="/">Home</a></li><li><a href="/our-vehicle/">Explore our vehicles</a></li>{links}{article_sitemap_link}<li><a href="/privacy-policy/">Privacy policy</a></li></ul></section>'));paths.append('/sitemap/')
 (PUBLIC/'404.html').write_text(document('Page not found','Find your way back to Ride Primetime.','/404.html','<section class="page-hero wrap"><p class="eyebrow">404</p><h1>Let’s get you back<br>on the right route.</h1><p>This page could not be found.</p><a class="button" href="/">Return home</a></section>'),encoding='utf-8')
-(PUBLIC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{ORIGIN}{p}</loc></url>' for p in paths)+'</urlset>',encoding='utf-8')
+def sitemap_entry(path):
+    lastmod = '<lastmod>2026-12-08</lastmod>' if path in AREA_PATHS else ''
+    return f'<url><loc>{ORIGIN}{path}</loc>{lastmod}</url>'
+
+(PUBLIC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(sitemap_entry(p) for p in paths)+'</urlset>',encoding='utf-8')
 (PUBLIC/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n',encoding='utf-8')
 print(json.dumps({'pages':len(paths),'output':str(PUBLIC),'legacy_code_files_used':0,'reused_business_logo':1}))
