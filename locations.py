@@ -1,47 +1,220 @@
-"""Existing location routes within owner-requested Houston-wide coverage. Historical cities outside Houston remain separate."""
-LOCATIONS={
-'houston':{
-'name':'Houston','title':'Private-pay wheelchair rides in Houston.','intro':'A Houston journey starts with two locations and a plan. Ride Primetime provides wheelchair transportation from the Houston 77035 area, serving Houston citywide. Route availability is confirmed separately from coverage.',
-'sections':[('Houston-wide trip planning','We accept trip inquiries from across Houston, including north, south, east, west and central neighborhoods. The local pages below are planning examples, not the limits of coverage. Confirm the requested date and full route directly.'),('Across-town appointments','Tell us both the pickup and destination areas, the appointment time and whether a return is needed. Confirm an agreed pickup window rather than relying on a general travel-time estimate.'),('Wheelchair fit and assistance','Discuss your wheelchair, transfer needs, any companion and the accessible pickup point directly before booking. We do not provide emergency transportation.'),('Private-pay arrangements','Request a quote for the complete journey and clarify payment and cancellation arrangements. This website does not promise Medicaid or insurance reimbursement.'),('When the finish time is uncertain','Ask how an appointment with an uncertain end time can be handled. Confirm waiting and return arrangements before travel.'),('Direct contact, clear confirmation','Call 713-423-4430 or use the email link for a general inquiry. Availability is confirmed for each requested trip; a message does not create a reservation.')],
-'source':None},
-'southwest-houston':{
-'name':'Southwest Houston','title':'Wheelchair transportation in southwest Houston.','intro':'Southwest Houston is part of our citywide service, near our 77035 operating base. Arrange a private-pay, non-emergency wheelchair trip by discussing the complete route and your assistance needs directly.',
-'sections':[('Give us the neighborhood, then the pickup details','Southwest Houston covers different neighborhoods and road corridors. When you first call, give the general neighborhood and destination area; confirm the exact accessible entrance when arranging the trip.'),('Useful local context','The City of Houston describes Central Southwest as south of South Main and west of the South Freeway, with Sims Bayou through the area. Neighborhood names help orient a request, but coverage is confirmed for the actual pickup and destination.'),('Recurring appointments from the southwest','If you need repeat trips, share each date and appointment time. Availability must be agreed for the full schedule rather than assumed from a single booking.'),('Plan for both directions','Discuss the return pickup before travel. Let us know whether you expect a fixed finish time or will need to discuss a different arrangement.'),('Equipment and pickup access','Discuss wheelchair fit, any companion and the route from your entrance to the van. Avoid assuming that steps, transfers or additional assistance are included.'),('Ask for a complete private-pay quote','Confirm the fare and any applicable waiting or return arrangements before booking. Call for availability; please keep health records out of email.')],
-'source':('City of Houston: Central Southwest','https://www.houstontx.gov/superneighborhoods/40.html')},
-'southeast-houston':{
-'name':'Southeast Houston','title':'Wheelchair transportation in southeast Houston.','intro':'Plan a private-pay wheelchair journey to or from southeast Houston. Share both ends of the route and the time you need to arrive so we can check suitability and the requested schedule.',
-'sections':[('Pin down the part of southeast Houston','A broad area name is only a starting point. Give the pickup neighborhood and destination area first, then confirm the precise entrance or meeting point during booking.'),('Local orientation for your request','The City of Houston identifies South Park on Houston’s south side between Loop 610 and Sims Bayou, extending toward Mykawa Road. Use the specific neighborhood when asking about a trip; these landmarks are orientation, not a guaranteed service boundary.'),('Trips between southeast and southwest','Ride Primetime is based in the Houston 77035 area. A cross-town request needs a check of the full journey and timing. We do not publish fixed travel times or guarantee same-day availability.'),('Outpatient visits and return travel','Agree on a return arrangement before the trip. If the facility requires an escort or responsible adult, arrange that separately and follow the facility’s instructions.'),('A comfortable fit starts with details','Discuss wheelchair requirements, assistance needs and whether someone will travel with you. The booking conversation determines whether the trip fits our service.'),('Get availability and pricing directly','Call to discuss your date and route and request a private-pay quote. Sending an email inquiry does not confirm a reservation.')],
-'source':('City of Houston: South Park','https://www.houstontx.gov/superneighborhoods/72.html')},
-'bellaire':{
-'name':'Bellaire','title':'Private-pay wheelchair transportation in Bellaire.','intro':'Bellaire remains part of our service alongside Houston-wide coverage. Ride Primetime offers planned, non-emergency wheelchair trips from the Houston 77035 area.',
-'sections':[('Bellaire pickup or Bellaire destination?','Tell us which end of the journey is in Bellaire and where the other end will be. We confirm the full route; a location inside the coverage area does not by itself confirm availability.'),('Local visits and appointments','Ask about a planned appointment, family visit or social destination. Explain the arrival time you need and whether the trip involves more than one stop.'),('Agree on the accessible meeting point','Confirm the entrance, wheelchair-accessible pickup point and any companion during booking. We do not list a walk-in office in Bellaire or claim an affiliation with local facilities.'),('Arrange a return before you travel','For a round trip, discuss whether the finish time is known and how the return pickup will work. Do not assume waiting time is included in a quote.'),('Private-pay and planned scheduling','Request the fare and confirm availability directly. Recurring trips need individual scheduling, and a general inquiry is not a reservation.'),('Call for practical planning','Use the phone link to discuss the route and wheelchair requirements. Email is available for general inquiries; avoid sending sensitive health information.')],
-'source':None}
-}
+"""Published Ride Primetime service-area guides. ZIPs identify real trip examples."""
 
-# Two useful district guides, not copies of the legacy city sales pages.
-LOCATIONS.update({
-'west-houston-memorial': {
- 'name':'West Houston / Memorial',
- 'title':'Wheelchair and ambulatory rides in West Houston and Memorial.',
- 'intro':'Plan a private-pay appointment ride in West Houston or the Memorial area. The useful starting point is your specific clinic and entrance, not just a hospital system name. Houston-wide coverage remains subject to route, mobility and scheduling confirmation.',
- 'sections':[
-  ('Memorial City is not the Texas Medical Center', 'Memorial Hermann lists Memorial City Medical Center at 921 Gessner Road, Houston, TX 77024. Confirm the location on your appointment instructions before requesting a ride; Memorial City and the Texas Medical Center require different travel plans.'),
-  ('Choose the correct campus entrance', 'The Memorial City directory describes East Tower, West Pavilion and Memorial Hermann Tower entrances, plus several medical plazas. Ask your department which building and entrance to use. A campus street address is a reference point, not permission to stop at any driveway.'),
-  ('Outpatient testing and surgery', 'The official directory places outpatient testing and surgery parking on the west side along Frostwood Drive near West Pavilion. Confirm the actual passenger drop-off with the facility rather than assuming a parking entrance is the pickup point. Arrange any required responsible adult separately from the driver.'),
-  ('Two appointments can mean two destinations', 'If a specialist visit and rehabilitation or imaging appointment occur on the same day, list both addresses and times when requesting transport. Do not assume they share a building or that a second stop is included in the first fare.'),
-  ('Return from the place you will actually exit', 'Before travel, identify the return building and the person who will tell us the passenger is ready. Agree on arrangements if the appointment runs late. A west-Houston pickup is confirmed as part of your trip plan; it is not an immediate-dispatch guarantee.'),
-  ('Bring a complete request', 'Call with the pickup area, facility building, date, check-in time, mobility aids or wheelchair, companion and return needs. Ask for the private-pay quote and cancellation terms. We do not claim a local branch, hospital contract or medical supervision.')],
- 'source':('Memorial Hermann: Memorial City location and campus access','https://memorialhermann.org/locations/memorial-city')},
-'north-northwest-houston': {
- 'name':'North / Northwest Houston',
- 'title':'Plan medical rides in North and Northwest Houston.',
- 'intro':'Arrange Houston wheelchair or ambulatory transportation around the exact north or northwest destination on your appointment notice. These medical corridors include different campuses; confirm each requested route and date with Ride Primetime.',
- 'sections':[
-  ('Distinguish Willowbrook from other campuses', 'Houston Methodist lists Willowbrook Hospital at 18220 State Highway 249, Houston, TX 77070, serving northwest Houston. Use the hospital\'s official campus map and your department\'s instructions to identify the building and accessible meeting point.'),
-  ('North Houston surgery requires a campus check', 'Kelsey-Seybold lists its North Houston Campus ambulatory surgery location at 15655 Cypress Woods Medical Drive, Houston, TX 77014. It is a separate destination from Willowbrook. Read the campus name and address from the actual procedure instructions when discussing a ride.'),
-  ('Plan cross-town travel without a fixed-time promise', 'A journey from another part of Houston to the Highway 249 corridor or a north-Houston clinic needs the full pickup and destination details. Give the facility\'s check-in time so an outward plan can be agreed. We do not guarantee travel times or immediate availability.'),
-  ('Match recurring rides to the actual center', 'For dialysis or rehabilitation, confirm that each appointment uses the same address. Share the schedule, date range and exceptions, then record the dates we accept. A location on this page does not reserve a recurring slot; confirm the requested dates directly.'),
-  ('Prepare the right post-procedure handoff', 'Ask the surgery center who must accompany the passenger and whether that adult must remain with them afterward. A driver does not automatically satisfy a responsible-adult discharge requirement. Confirm the return exit and contact process before the appointment.'),
-  ('Ask about the whole route', 'Discuss boarding assistance, wheelchair fit, any companion, the outward ride and the return before agreeing to the private-pay fare. For destinations outside Houston, ask separately rather than inferring coverage from the corridor name. Facility references do not imply affiliation or a Ride Primetime branch.')],
- 'source':('Houston Methodist: Willowbrook location and campus resources','https://www.houstonmethodist.org/locations/willowbrook/')},
-})
+LOCATIONS = {
+    "houston": {
+        "name": "Houston",
+        "trip_guide": ("texas-medical-center-transportation", "Plan transportation to the Texas Medical Center"),
+        "title": "Wheelchair and medical appointment transportation in Houston",
+        "intro": "Plan a private-pay wheelchair or ambulatory ride across Houston, including Texas Medical Center appointments. Ask for a quote for your pickup and return.",
+        "sections": [
+            (
+                "Where can I request a ride in Houston?",
+                "Ride Primetime takes requests across north, south, east, west and central Houston from its operating base in ZIP 77035. Give us your pickup ZIP and the destination address. For a trip beyond Houston, call with both addresses so we can check the route.",
+            ),
+            (
+                "Which Texas Medical Center entrance do I need?",
+                "MD Anderson’s Main Building and Mays Clinic both use ZIP 77030. Its directions list entrance marker 2 for Main Building patient drop-off and marker 7 for Mays Clinic and the Duncan Building. Read us the building on your appointment notice and check the current drop-off instructions.",
+            ),
+            (
+                "Will I travel in my wheelchair or in a passenger seat?",
+                "Tell us how you usually board. If you stay in a manual or power wheelchair, we’ll discuss chair size and vehicle fit. If you transfer to a passenger seat, tell us about your walker or other mobility aid. Mention anyone traveling with you.",
+            ),
+            (
+                "How do we plan a visit with more than one stop?",
+                "If your morning starts with lab work and ends with a specialist visit, give us the address and check-in time for each. Before travel, agree on which stops the quote covers and where to meet for the ride home.",
+            ),
+            (
+                "How do I arrange transportation after a medical procedure?",
+                "Ask the clinic who needs to accompany you home and where that person should meet you. Share the discharge building, your companion’s seating needs and how the clinic will signal you’re ready. Confirm the return pickup and any waiting charge with us.",
+            ),
+            (
+                "How do I check Houston ride availability?",
+                "Call 713-423-4430 with your date, pickup ZIP, destination and required arrival time. Ask for a price for the whole itinerary, including the return or any wait. Staff confirm the vehicle, fare and pickup arrangement with you before booking.",
+            ),
+        ],
+        "source": ("MD Anderson patient drop-off directions", "https://www.mdanderson.org/patients-family/becoming-our-patient/getting-to-md-anderson.html"),
+        "extra_sources": (
+            ("MD Anderson Texas Medical Center building addresses", "https://www.mdanderson.org/about-md-anderson/our-locations/texas-medical-center.html"),
+        ),
+    },
+    "southwest-houston": {
+        "name": "Southwest Houston",
+        "trip_guide": ("dialysis-and-reoccuring-transportation", "Arrange dialysis and recurring transportation"),
+        "title": "Southwest Houston wheelchair and dialysis transportation",
+        "intro": "Ask about a private-pay wheelchair or ambulatory ride in Southwest Houston for dialysis, clinic visits or rehabilitation. Check dates and the return fare.",
+        "sections": [
+            (
+                "Pickups in Southwest Houston",
+                "We take trip requests near our 77035 base and across Southwest Houston. If you’re calling from an apartment or senior community, give us the neighborhood, pickup ZIP and the entrance a van can reach.",
+            ),
+            (
+                "Appointments in Alief and Sharpstown",
+                "Harris Health’s El Franco Lee Health Center serves Alief at 8901 Boone Road, ZIP 77099. Memorial Hermann Southwest Hospital is at 7600 Beechnut Street, ZIP 77074. Give us the street and building from your appointment notice so we plan for the right campus.",
+            ),
+            (
+                "How can I arrange recurring dialysis rides?",
+                "Ask your center for the time you must arrive and the approximate time you can leave. Call with the first date, treatment days and any exceptions. We’ll check both directions for each date and tell you which trips we can confirm.",
+            ),
+            (
+                "If treatment or therapy runs late",
+                "Before reserving a return, decide who will call when you’re ready and where you’ll meet the van. Ask how a change in treatment time affects the pickup window and whether waiting changes the price.",
+            ),
+            (
+                "Boarding at home",
+                "Let us know if you’ll ride in your wheelchair or use a passenger seat. Describe steps, gates or a long walk from the door, along with any transfer help or space for a companion. Staff check whether the vehicle and boarding plan fit.",
+            ),
+            (
+                "What will my private-pay round trip cost?",
+                "Call 713-423-4430 with both ZIPs and the dates you need. Ask for the round-trip fare and any waiting charges before reserving a series. For a ride paid through Medicaid, ask your health plan how to arrange its transportation benefit.",
+            ),
+        ],
+        "source": ("Harris Health El Franco Lee Health Center in Alief", "https://www.harrishealth.org/locations-hh/Pages/el-franco-lee-health-center.aspx"),
+        "extra_sources": (
+            ("Memorial Hermann Southwest Hospital directions and campus map", "https://memorialhermann.org/locations/southwest"),
+        ),
+    },
+    "southeast-houston": {
+        "name": "Southeast Houston",
+        "trip_guide": ("outpatient-transportation", "Plan an outpatient or day-surgery ride"),
+        "title": "Southeast Houston wheelchair and outpatient transportation",
+        "intro": "Arrange a private-pay ride to a Southeast Houston clinic or outpatient visit. Confirm wheelchair or ambulatory pickup, your check-in time and the ride home.",
+        "sections": [
+            (
+                "Gulfgate and Astoria Boulevard appointments",
+                "Harris Health’s Gulfgate Health Center is on Office City Drive in ZIP 77012. Farther southeast, Memorial Hermann Southeast Hospital is at 11800 Astoria Boulevard in ZIP 77089. When you call, start with the actual destination and your pickup ZIP.",
+            ),
+            (
+                "Which building on the Southeast campus?",
+                "The main hospital and nearby medical plazas have different street numbers on Astoria Boulevard. Ask the department for the building, suite and passenger entrance. For a wheelchair trip, also ask which entrance is accessible at your check-in time.",
+            ),
+            (
+                "Plan a ride home after outpatient surgery",
+                "Check the surgery center’s discharge instructions before you book. If a responsible adult must sign you out or accompany you home, arrange that person and tell us they’ll ride along. Ask the center who can contact the driver when you’re ready.",
+            ),
+            (
+                "Wheelchair or ambulatory clinic pickup",
+                "Tell us whether you will remain in your wheelchair or use a passenger seat with a walker or cane. For a pickup at home, describe the path to the van. For a pickup at the clinic, agree on the entrance with staff.",
+            ),
+            (
+                "Going across Houston after your appointment",
+                "A return to another neighborhood or a second appointment changes the route. Give us the final destination and arrival deadline when you request the ride. We’ll check whether the full itinerary fits the schedule.",
+            ),
+            (
+                "Get a private-pay quote for both directions",
+                "Call 713-423-4430 with your date, clinic address and return plan. If the release time is open, ask how waiting and pickup changes are priced. Agree on the fare and available pickup arrangements before the day of your visit.",
+            ),
+        ],
+        "source": ("Harris Health Gulfgate Health Center location", "https://www.harrishealth.org/locations-hh/Pages/gulfgate-health-center.aspx"),
+        "extra_sources": (
+            ("Memorial Hermann Southeast Hospital directions and campus map", "https://memorialhermann.org/locations/southeast"),
+        ),
+    },
+    "bellaire": {
+        "name": "Bellaire",
+        "trip_guide": ("wheelchair-transportation", "Check wheelchair vehicle fit and boarding"),
+        "title": "Bellaire wheelchair and senior appointment transportation",
+        "intro": "Request a private-pay wheelchair or ambulatory ride in Bellaire, TX 77401. Plan a senior’s appointment, a community outing or a round trip into Houston.",
+        "sections": [
+            (
+                "Picking up a rider in Bellaire",
+                "Bellaire is included in our Houston-area service. For a pickup in 77401, tell us the street, destination and time you need to be there. If a family member is arranging the trip, agree on who will meet the rider and who can confirm changes.",
+            ),
+            (
+                "Medical appointments on Bellaire Boulevard",
+                "Houston Methodist Primary Care Group lists suites 250 and 390 at 4710 Bellaire Boulevard in 77401. Check the suite on your appointment notice and ask the office which entrance to use. For a return pickup, agree where your companion and driver will meet.",
+            ),
+            (
+                "Senior activities at Bellaire City Hall",
+                "The city’s L.I.F.E. program for adults 50 and older is based at 7008 South Rice Avenue. If you’re attending an activity, check its event listing for the meeting place and end time. Then ask us about a private ride for that date.",
+            ),
+            (
+                "Making room for a family companion",
+                "Tell us if the rider will travel in a wheelchair or transfer to a passenger seat and whether a walker or folding chair is coming along. Ask about space for a family member before deciding who will accompany the rider.",
+            ),
+            (
+                "Can I arrange a round trip to the Medical Center?",
+                "Give us the Bellaire pickup address and the Houston facility’s building and check-in time. For the return to Bellaire, discuss whether the visit has a fixed finish time or someone will call when the rider is ready.",
+            ),
+            (
+                "How do I get a price for a Bellaire ride?",
+                "Call 713-423-4430 with the stops, date, assistance needs and return details. Ask what the private-pay price includes, including any waiting time. We check the schedule for your full trip and confirm the reservation directly.",
+            ),
+        ],
+        "source": ("City of Bellaire L.I.F.E. program and activity calendar", "https://www.bellairetx.gov/729/LIFE-Seniors"),
+        "extra_sources": (
+            ("Houston Methodist primary care location directory", "https://www.houstonmethodist.org/pcg/"),
+        ),
+    },
+    "west-houston-memorial": {
+        "name": "West Houston / Memorial",
+        "trip_guide": ("hospital-transport-for-outpatient-services", "Arrange hospital transportation for an outpatient visit"),
+        "title": "West Houston wheelchair rides to Memorial City appointments",
+        "intro": "Plan private-pay wheelchair or ambulatory transportation in West Houston and Memorial. Check the Memorial City entrance, outpatient pickup and return fare.",
+        "sections": [
+            (
+                "Appointments at Memorial City in 77024",
+                "Memorial Hermann Memorial City’s East Tower is at 921 Gessner Road. A referral may instead name a medical plaza on Gessner or Frostwood. Read us the full street number and building name so your West Houston ride ends at the correct entrance.",
+            ),
+            (
+                "Outpatient visits at West Pavilion",
+                "The hospital directs outpatient visitors toward the West Pavilion side of the campus along Frostwood Drive. Ask your department for the passenger drop-off point and discharge exit. A return from the pavilion may use a different entrance from your morning visit.",
+            ),
+            (
+                "When an appointment includes a second stop",
+                "If imaging and a specialist visit are in different buildings, give us both addresses, the time between appointments and any help needed to board. Ask which legs can be scheduled and what each adds to the private-pay fare.",
+            ),
+            (
+                "Getting home from day surgery",
+                "Ask the procedure team whether a responsible adult must collect you and stay with you after discharge. Arrange that person separately, tell us if they’ll ride with you, and agree on who will call when the facility releases you.",
+            ),
+            (
+                "Choosing a wheelchair van or ambulatory ride",
+                "Tell us if you’ll travel seated in your wheelchair or transfer to a vehicle seat. Give the dimensions of a power chair if available and describe any boarding help you’ll need. We check the fit before confirming a Memorial-area pickup.",
+            ),
+            (
+                "Availability for your West Houston route",
+                "Call 713-423-4430 with the pickup ZIP, appointment time and building on your instructions. Ask for a one-way or round-trip price and agree how a late release affects waiting and return pickup. Reservations depend on the date and complete route.",
+            ),
+        ],
+        "source": ("Memorial Hermann Memorial City patient entrances and parking", "https://memorialhermann.org/locations/memorial-city/patients-visitors"),
+        "extra_sources": (
+            ("Memorial City campus address and map", "https://memorialhermann.org/locations/memorial-city"),
+        ),
+    },
+    "north-northwest-houston": {
+        "name": "North / Northwest Houston",
+        "trip_guide": ("rehabilitation-appointment-transportation", "Plan rides to rehabilitation appointments"),
+        "title": "North and Northwest Houston wheelchair and medical rides",
+        "intro": "Request private-pay wheelchair or ambulatory transportation in North and Northwest Houston for a clinic visit, recurring rehabilitation or surgery pickup.",
+        "sections": [
+            (
+                "Willowbrook or Northwest Health Center?",
+                "Houston Methodist Willowbrook Hospital is at 18220 State Highway 249 in 77070. Harris Health’s Northwest Health Center is at 1100 West 34th Street in 77018. Give us the name and address from your appointment so we can plan the correct route.",
+            ),
+            (
+                "Surgery pickup at the North Houston Campus",
+                "Kelsey-Seybold’s North Houston surgery campus is at 15655 Cypress Woods Medical Drive in 77014. Ask the surgery team which exit to use at discharge and whether a responsible adult must accompany you. Tell us who will meet you there.",
+            ),
+            (
+                "Can I book rides to recurring rehabilitation?",
+                "For therapy visits, give us the center address, first visit, weekly schedule and expected finish times. If an evaluation or follow-up uses another location, flag that date. Staff will tell you which outward and return trips are available.",
+            ),
+            (
+                "Getting to the right building at Willowbrook",
+                "Check the hospital’s campus map against the department on your appointment notice. If you will board in a wheelchair after the visit, ask the department for the accessible passenger exit and share that meeting point when arranging your return.",
+            ),
+            (
+                "Mobility equipment on the return trip",
+                "Let us know whether you’ll stay in your wheelchair or transfer to a passenger seat. If a companion is bringing a walker, folding chair or another item home from the visit, mention it in time for us to check vehicle space.",
+            ),
+            (
+                "How do I check the fare and schedule?",
+                "Call 713-423-4430 with your pickup ZIP, destination, arrival time and any return dates. We’ll review vehicle fit and quote the private-pay route. If either end is outside Houston, give us both addresses before you plan around that trip.",
+            ),
+        ],
+        "source": ("Houston Methodist Willowbrook location and campus map", "https://www.houstonmethodist.org/locations/willowbrook/"),
+        "extra_sources": (
+            ("Harris Health Northwest Health Center location", "https://www.harrishealth.org/locations-hh/Pages/northwest-health-center.aspx"),
+        ),
+    },
+}
