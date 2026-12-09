@@ -185,7 +185,8 @@ links=''.join(f'<li><a href="{route(s)}">{escape(PAGE_TITLES.get(s,t))}</a></li>
 write('/sitemap/',document('All pages','Browse Ride Primetime service and contact information.','/sitemap/',f'<section class="page-hero wrap"><p class="eyebrow">EXPLORE</p><h1>Find your next step.</h1></section><section class="section wrap prose"><ul class="site-map"><li><a href="/">Home</a></li><li><a href="/our-vehicle/">Explore our vehicles</a></li>{links}{article_sitemap_link}<li><a href="/privacy-policy/">Privacy policy</a></li></ul></section>'));paths.append('/sitemap/')
 (PUBLIC/'404.html').write_text(document('Page not found','Find your way back to Ride Primetime.','/404.html','<section class="page-hero wrap"><p class="eyebrow">404</p><h1>Let’s get you back<br>on the right route.</h1><p>This page could not be found.</p><a class="button" href="/">Return home</a></section>'),encoding='utf-8')
 def sitemap_entry(path):
-    lastmod = '<lastmod>2026-12-08</lastmod>' if path in AREA_PATHS else ''
+    modified = '2026-12-09' if path == route(AREA_HUB) else '2026-12-08'
+    lastmod = f'<lastmod>{modified}</lastmod>' if path in AREA_PATHS else ''
     return f'<url><loc>{ORIGIN}{path}</loc>{lastmod}</url>'
 
 (PUBLIC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(sitemap_entry(p) for p in paths)+'</urlset>',encoding='utf-8')

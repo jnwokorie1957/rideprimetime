@@ -7,11 +7,11 @@ They describe destinations, never a partnership or guaranteed route.
 CONTENT = {
     'service-areas-covered': (
         'Wheelchair and ambulatory transportation in Houston and Bellaire', 'SERVICE AREAS',
-        'Find private-pay medical rides in Houston and Bellaire. Choose your area for local pickup information, wheelchair van options and help planning a return trip.',
+        'Arrange private-pay medical transportation in Houston and Bellaire for outpatient visits, dialysis or rehabilitation. Find wheelchair and ambulatory pickup details by area.',
         [
             ('Which pickups can I request?', 'We serve north, south, east, west and central Houston, as well as Bellaire. If your trip extends farther, call with both addresses so we can check the route before you make plans.'),
             ('Which type of ride should I ask for?', 'Ask for wheelchair transportation if you travel in your chair. If you travel in a passenger seat, ask for an ambulatory ride and mention any walker, cane or boarding help you need.'),
-            ('Can I book a round trip or repeating visits?', 'Have the clinic address and check-in time ready. For dialysis or therapy, give us the dates you need. For a return after a procedure, ask the facility which exit to use and whom it requires to accompany you.'),
+            ('Can I book a round trip or repeating visits?', 'For outpatient transportation, use the check-in time on your appointment letter. Ask the clinic which entrance to use on arrival, who can call when you are ready to leave, and whether an adult must accompany you home. For recurring dialysis or therapy, give us the dates so we can check both legs of each ride.'),
             ('How do I check the fare and availability?', 'Call 713-423-4430 with the pickup ZIP, destination, date and return plan for a private-pay quote. Your ride is confirmed once you and our team agree on the price, pickup and assistance arrangements.'),
         ]),
     'services/ambulatory-transportation-nemt': (
