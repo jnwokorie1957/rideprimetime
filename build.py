@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 from locations import LOCATIONS
+from area_questions import AREA_QUESTIONS
 from vehicle import vehicle_section, vehicle_page
 from articles import ARTICLES, render_articles, published_articles, reconcile_article_output
 from houston_content import apply_content, TITLES, TOPICS, SOURCES
@@ -102,12 +103,49 @@ def topic_links():
 
 AREA_HUB = 'service-areas-covered'
 AREA_PATHS = {route(AREA_HUB), *(route(f'{AREA_HUB}/{key}') for key in LOCATIONS)}
+assert AREA_QUESTIONS.keys() == LOCATIONS.keys()
+PAGE_TITLES.update({f'{AREA_HUB}/{key}': content[0] for key, content in AREA_QUESTIONS.items()})
 MEDICAID_CONTACTS = ('https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/'
                     'nonemergency-medical-transportation-program/health-plan-transportation-contact-information')
 
 def location_links():
     links = ''.join(f'<a href="{route(f"{AREA_HUB}/{key}")}">{escape(loc["name"])}</a>' for key, loc in LOCATIONS.items())
     return f'<nav class="location-links" aria-label="Service area guides">{links}</nav>'
+
+def area_schema(path, title, description):
+    if path not in AREA_PATHS:
+        return ''
+    url = ORIGIN + path
+    hub = ORIGIN + route(AREA_HUB)
+    org = {'@type': 'Organization', '@id': ORIGIN + '/#organization', 'name': 'Ride Primetime',
+           'url': ORIGIN + '/', 'telephone': '+17134234430'}
+    crumbs = [('Home', ORIGIN + '/'), ('Service areas', hub)]
+    if url == hub:
+        entity = {'@type': 'ItemList', '@id': url + '#areas', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': loc['name'], 'url': hub + key + '/'}
+            for i, (key, loc) in enumerate(LOCATIONS.items(), 1)]}
+    else:
+        loc = LOCATIONS[path.rstrip('/').rsplit('/', 1)[1]]
+        crumbs.append((loc['name'], url))
+        entity = {'@type': 'Service', '@id': url + '#service', 'name': loc['title'],
+                  'serviceType': 'Private-pay wheelchair and ambulatory transportation',
+                  'areaServed': loc['name'] + ', Texas', 'provider': {'@id': org['@id']}, 'url': url}
+    trail = {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': name, 'item': link}
+        for i, (name, link) in enumerate(crumbs, 1)]}
+    page = {'@type': 'CollectionPage' if url == hub else 'WebPage', '@id': url + '#webpage',
+            'url': url, 'name': title + ' | Ride Primetime', 'description': description,
+            'breadcrumb': {'@id': trail['@id']}, 'mainEntity': {'@id': entity['@id']}}
+    graph = {'@context': 'https://schema.org', '@graph': [org, page, trail, entity]}
+    encoded = json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    return f'<script type="application/ld+json">{encoded}</script>'
+
+def trip_answer(key):
+    _, question, answer, example, service, article = AREA_QUESTIONS[key]
+    return (f'<section class="wrap prose"><h2>{escape(question)}</h2>'
+            f'<p>{escape(answer)}</p><p>{escape(example)}</p><div class="location-links">'
+            f'<a href="{route("services/" + service[0])}">{escape(service[1])}</a>'
+            f'<a href="/articles/{article[0]}/">{escape(article[1])}</a></div></section>')
 
 def area_body(slug, title, desc, items):
     is_hub = slug == AREA_HUB
@@ -123,7 +161,14 @@ def area_body(slug, title, desc, items):
                       for heading, copy in items)
     details = f'<section class="section wrap page-content" aria-label="Trip planning"><div class="cards">{details}</div></section>'
     if is_hub:
-        return hero + guides + details
+        quote = ('<section class="wrap prose"><h2>What should I include in a ride quote?</h2>'
+                 '<p>For example, “I need a wheelchair ride from Bellaire to the Medical Center for a 9 a.m. check-in. '
+                 'My daughter will meet me there and ride home with me. What would both trips cost if the clinic runs late?”</p>'
+                 '<p>For dialysis or therapy, include each date and flag any days you only need a ride home. '
+                 'Ask which dates are available and whether the price covers the full schedule.</p>'
+                 f'<div class="location-links"><a href="{route("services/wheelchair-transportation")}">Wheelchair transportation</a>'
+                 '<a href="/articles/houston-ride-quote-checklist/">Ride quote checklist</a></div></section>')
+        return hero + guides + quote + details
 
     loc = LOCATIONS[slug.rsplit('/', 1)[-1]]
     trip_path, trip_label = loc['trip_guide']
@@ -131,7 +176,7 @@ def area_body(slug, title, desc, items):
     links = ''.join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>' for label, url in refs)
     resources = (f'<section class="section wrap prose"><h2>Local trip resources</h2>'
                  f'<ul><li><a href="{route("services/" + trip_path)}">{escape(trip_label)}</a></li>{links}</ul></section>')
-    return hero + details + resources + guides
+    return hero + trip_answer(slug.rsplit('/', 1)[-1]) + details + resources + guides
 
 def area_payment_guide():
     return ('<section class="section wrap prose"><h2>Looking for a Medicaid-covered ride?</h2>'
@@ -151,6 +196,7 @@ def document(title,description,path,body):
     # Follow the deployed templates: article and sitemap pages load the tag in the footer.
     footer_tracking = path.startswith('/articles/') or path == '/sitemap/'
     head_tag, footer_tag = ('', analytics_tag) if footer_tracking else (analytics_tag, '')
+    head_tag += area_schema(path, title, description)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Ride Primetime</title><meta name="description" content="{escape(description,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><meta name="theme-color" content="#0964ca"><meta property="og:title" content="{escape(title,quote=True)} | Ride Primetime"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{head_tag}</head><body>{header()}<main id="main">{body}</main>{footer(footer_tag)}</body></html>'''
 def write(path,html):
     p=PUBLIC/path.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf-8')
@@ -185,7 +231,7 @@ links=''.join(f'<li><a href="{route(s)}">{escape(PAGE_TITLES.get(s,t))}</a></li>
 write('/sitemap/',document('All pages','Browse Ride Primetime service and contact information.','/sitemap/',f'<section class="page-hero wrap"><p class="eyebrow">EXPLORE</p><h1>Find your next step.</h1></section><section class="section wrap prose"><ul class="site-map"><li><a href="/">Home</a></li><li><a href="/our-vehicle/">Explore our vehicles</a></li>{links}{article_sitemap_link}<li><a href="/privacy-policy/">Privacy policy</a></li></ul></section>'));paths.append('/sitemap/')
 (PUBLIC/'404.html').write_text(document('Page not found','Find your way back to Ride Primetime.','/404.html','<section class="page-hero wrap"><p class="eyebrow">404</p><h1>Let’s get you back<br>on the right route.</h1><p>This page could not be found.</p><a class="button" href="/">Return home</a></section>'),encoding='utf-8')
 def sitemap_entry(path):
-    modified = '2026-12-09' if path == route(AREA_HUB) else '2026-12-08'
+    modified = '2026-12-17'
     lastmod = f'<lastmod>{modified}</lastmod>' if path in AREA_PATHS else ''
     return f'<url><loc>{ORIGIN}{path}</loc>{lastmod}</url>'
 

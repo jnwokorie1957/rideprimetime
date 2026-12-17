@@ -7,7 +7,7 @@ They describe destinations, never a partnership or guaranteed route.
 CONTENT = {
     'service-areas-covered': (
         'Wheelchair and ambulatory transportation in Houston and Bellaire', 'SERVICE AREAS',
-        'Arrange private-pay medical transportation in Houston and Bellaire for outpatient visits, dialysis or rehabilitation. Find wheelchair and ambulatory pickup details by area.',
+        'Find wheelchair and ambulatory transportation by Houston neighborhood or in Bellaire. Check private-pay fares for dialysis, surgery pickup and clinic visits.',
         [
             ('Which pickups can I request?', 'We serve north, south, east, west and central Houston, as well as Bellaire. If your trip extends farther, call with both addresses so we can check the route before you make plans.'),
             ('Which type of ride should I ask for?', 'Ask for wheelchair transportation if you travel in your chair. If you travel in a passenger seat, ask for an ambulatory ride and mention any walker, cane or boarding help you need.'),
@@ -88,7 +88,7 @@ CONTENT = {
 }
 
 TITLES = {
-    'service-areas-covered': 'Houston and Bellaire Medical Transportation Service Areas',
+    'service-areas-covered': 'Medical Transportation Areas in Houston and Bellaire',
     'services/ambulatory-transportation-nemt': 'Houston Ambulatory Transportation for Appointments',
     'services/dialysis-and-reoccuring-transportation': 'Houston Dialysis and Recurring Appointment Transportation',
     'services/outpatient-transportation': 'Houston Outpatient and Day-Surgery Transportation',
