@@ -4,6 +4,7 @@ from html import escape
 import json
 from locations import LOCATIONS
 from area_questions import AREA_QUESTIONS
+from ride_cost import COST_PATH, COST_TITLE, COST_DESCRIPTION, COMPARE_PATH, cost_page, cost_head
 from vehicle import vehicle_section, vehicle_page
 from articles import ARTICLES, render_articles, published_articles, reconcile_article_output
 from houston_content import apply_content, TITLES, TOPICS, SOURCES
@@ -103,6 +104,13 @@ def topic_links():
 
 AREA_HUB = 'service-areas-covered'
 AREA_PATHS = {route(AREA_HUB), *(route(f'{AREA_HUB}/{key}') for key in LOCATIONS)}
+QUOTE_LINKS = {
+    'services/wheelchair-transportation': ('Check wheelchair ride costs', '/our-vehicle/', 'View our van and ramp'),
+    'services/dialysis-and-reoccuring-transportation': ('Plan your weekly ride budget', '/articles/planning-recurring-medical-rides-houston/', 'Organize a recurring schedule'),
+    'services/outpatient-transportation': ('Plan the cost of a ride home', '/articles/houston-outpatient-procedure-ride-home/', 'Read the pickup checklist'),
+    'services/hospital-transport-for-outpatient-services': ('Check hospital pickup costs', '/articles/finding-right-entrance-houston-medical-campus-ride/', 'Find the right entrance'),
+}
+PRICING_SLUG = 'lets-connect/unlock-20-percent-off-your-first-ride'
 assert AREA_QUESTIONS.keys() == LOCATIONS.keys()
 PAGE_TITLES.update({f'{AREA_HUB}/{key}': content[0] for key, content in AREA_QUESTIONS.items()})
 MEDICAID_CONTACTS = ('https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/'
@@ -145,7 +153,8 @@ def trip_answer(key):
     return (f'<section class="wrap prose"><h2>{escape(question)}</h2>'
             f'<p>{escape(answer)}</p><p>{escape(example)}</p><div class="location-links">'
             f'<a href="{route("services/" + service[0])}">{escape(service[1])}</a>'
-            f'<a href="/articles/{article[0]}/">{escape(article[1])}</a></div></section>')
+            f'<a href="/articles/{article[0]}/">{escape(article[1])}</a>'
+            f'<a href="{COST_PATH}">Plan wheelchair ride costs</a></div></section>')
 
 def area_body(slug, title, desc, items):
     is_hub = slug == AREA_HUB
@@ -167,7 +176,8 @@ def area_body(slug, title, desc, items):
                  '<p>For dialysis or therapy, include each date and flag any days you only need a ride home. '
                  'Ask which dates are available and whether the price covers the full schedule.</p>'
                  f'<div class="location-links"><a href="{route("services/wheelchair-transportation")}">Wheelchair transportation</a>'
-                 '<a href="/articles/houston-ride-quote-checklist/">Ride quote checklist</a></div></section>')
+                 '<a href="/articles/houston-ride-quote-checklist/">Ride quote checklist</a>'
+                 f'<a href="{COST_PATH}">Wheelchair trip cost planner</a></div></section>')
         return hero + guides + quote + details
 
     loc = LOCATIONS[slug.rsplit('/', 1)[-1]]
@@ -184,6 +194,16 @@ def area_payment_guide():
             'to arrange transportation, contact the plan before booking. Ask which transportation provider to use '
             'and how to arrange the return ride.</p>'
             f'<a class="text-link" href="{MEDICAID_CONTACTS}">Find your health plan’s transportation number</a></section>')
+
+def fare_links(slug):
+    if slug in QUOTE_LINKS:
+        label, resource, more = QUOTE_LINKS[slug]
+        return (f'<div class="actions"><a class="button" href="{BOOK}">Request a private-pay quote</a>'
+                f'<a class="button secondary" href="{COST_PATH}">{label}</a></div>'
+                f'<a class="text-link" href="{resource}">{more}</a>')
+    if slug in {'book-today', PRICING_SLUG, 'services'}:
+        return f'<a class="text-link" href="{COST_PATH}">Wheelchair ride costs and trip planner</a>'
+    return ''
 CONTACT=route('lets-connect'); BOOK=route('book-today')
 def cta():return f'<div class="actions"><a class="button" href="tel:+17134234430">Call {PHONE} <span aria-hidden="true">↗</span></a><a class="button secondary" href="mailto:{EMAIL}">Email an inquiry</a></div><p class="fine">An inquiry is not a confirmed reservation. For a medical emergency, call 911.</p>'
 def header():
@@ -197,18 +217,21 @@ def document(title,description,path,body):
     footer_tracking = path.startswith('/articles/') or path == '/sitemap/'
     head_tag, footer_tag = ('', analytics_tag) if footer_tracking else (analytics_tag, '')
     head_tag += area_schema(path, title, description)
+    if path == COST_PATH:
+        head_tag += cost_head(ORIGIN, route('services/wheelchair-transportation'))
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Ride Primetime</title><meta name="description" content="{escape(description,quote=True)}"><link rel="canonical" href="{ORIGIN}{path}"><meta name="theme-color" content="#0964ca"><meta property="og:title" content="{escape(title,quote=True)} | Ride Primetime"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{head_tag}</head><body>{header()}<main id="main">{body}</main>{footer(footer_tag)}</body></html>'''
 def write(path,html):
     p=PUBLIC/path.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf-8')
 def cards(items):return '<div class="cards">'+''.join(f'<article class="card"><span class="card-number">{n:02}</span><h2>{escape(t)}</h2><p>{escape(s)}</p></article>' for n,(t,s) in enumerate(items,1))+'</div>'
 hero=f'''<section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> HOUSTON, TEXAS</p><h1>Wheelchair &amp;<br>ambulatory rides.<br><em>Across Houston.</em></h1><div class="hero-service-choices" role="group" aria-label="Explore transportation services"><a class="hero-service-choice" href="{route('services/ambulatory-transportation-nemt')}"><strong>Ambulatory<br>Transportation</strong><span class="choice-action">View service &#8599;</span></a><a class="hero-service-choice" href="{route('services/wheelchair-transportation')}"><strong>Wheelchair<br>Transportation</strong><span class="choice-action">View service &#8599;</span></a></div><p class="lead">Private-pay wheelchair and ambulatory transportation for planned Texas Medical Center visits, outpatient surgery pickups and recurring dialysis appointments across Houston.</p><p>Ambulatory transportation is for riders who travel seated in a passenger seat, including those who use mobility aids. Wheelchair transportation is for riders traveling in their wheelchair. Discuss transfers, boarding and suitability with us.</p><p class="fine">Discuss boarding needs, wheelchair fit and any mobility aids before booking. For surgery pickups, confirm the facility's responsible-adult requirements separately. Every trip needs staff confirmation.</p><div class="actions"><a class="button" href="{route('book-today')}">Request a ride quote</a><a class="button secondary" href="tel:+17134234430">Call 713-423-4430</a></div><div class="hero-foot"><span aria-hidden="true">◎</span> Houston-wide coverage · Trips confirmed individually</div></div><div class="hero-art"><img src="/assets/journey.svg" width="620" height="620" fetchpriority="high" decoding="async" alt="Illustration of a wheelchair-accessible van along a Houston neighborhood route"><div class="art-label">HOUSTON, TEXAS</div><div class="art-bottom"><b>A personal approach to every trip.</b><span>Trips planned directly with you.</span></div></div></section><section class="value-strip"><div class="wrap"><span>PRIVATE-PAY</span><span>WHEELCHAIR &amp; AMBULATORY</span><span>LOCAL, PLANNED TRIPS</span></div></section>{vehicle_section()}<section class="section wrap"><div class="section-intro"><p class="eyebrow">WHERE LIFE TAKES YOU</p><h2>Make room for<br>what matters.</h2><p>From recurring appointments to time with family, start with a conversation about wheelchair or ambulatory transportation. Our private-pay service is planned directly with you.</p></div>{cards([('Appointments & care','Discuss a planned, non-emergency appointment and arrange the outward and return journey.'),('Family & everyday plans','Ask about trips to see family, attend a social occasion or reach a local destination.'),('A journey that fits','Share your wheelchair and assistance needs so suitability can be checked before booking.')])}<a class="text-link" href="{route('services')}">Explore trip options <span aria-hidden="true">→</span></a></section><section class="area-section"><div class="wrap area-grid"><div><p class="eyebrow">ROOTED IN HOUSTON</p><h2>Across Houston.<br>Planned with you.</h2><p>We serve north, south, east, west and central Houston with planned wheelchair and ambulatory transportation. Coverage is citywide; route suitability, timing and capacity are confirmed for each reservation.</p><a class="text-link" href="{route('service-areas-covered')}">Check your service area →</a></div><div class="area-list"><div><span>01</span><h3>Texas Medical Center visits</h3></div><div><span>02</span><h3>Outpatient and day surgery</h3></div><div><span>03</span><h3>Dialysis and rehabilitation</h3></div><p>Tell us your Houston pickup area, destination and arrival time.</p></div></div></section><section class="section wrap"><p class="eyebrow">SIMPLE STEPS</p><h2>Let’s get the details right.</h2>{cards([('Request a ride quote','Share your pickup and destination, date, required arrival time and return needs. Mention mobility aids, boarding needs and any companion.'),('Confirm the details','Discuss availability, trip suitability, assistance needs and the private-pay price. If the return time is uncertain, ask how to arrange it.'),('Receive booking confirmation','Agree on the trip arrangements with our staff before you travel. A request or quote alone is not a confirmed reservation.')])}</section>'''
-hero+=f'<section class="section wrap"><p class="eyebrow">PLAN AROUND YOUR VISIT</p><h2>Find the right ride information.</h2>{topic_links()}</section>'
+hero+=f'<section class="section wrap"><p class="eyebrow">PLAN AROUND YOUR VISIT</p><h2>Find the right ride information.</h2>{topic_links()}<a class="text-link" href="{COST_PATH}">Plan your Houston wheelchair transportation cost</a></section>'
 write('/',document('Houston Wheelchair and Ambulatory Transportation','Private-pay wheelchair and ambulatory transportation across Houston. Plan Texas Medical Center, outpatient, dialysis and rehabilitation transportation with Ride Primetime.','/',hero))
 write('/our-vehicle/',document('Explore our vehicles in Houston','Explore Ride Primetime vehicle photos: exterior, passenger seating, interior and rear ramp. Confirm boarding needs and trip suitability before booking.','/our-vehicle/',vehicle_page()))
-paths=['/','/our-vehicle/']
+write(COST_PATH,document(COST_TITLE, COST_DESCRIPTION, COST_PATH, cost_page(route, PHONE)))
+paths=['/','/our-vehicle/', COST_PATH]
 for slug,title,kicker,desc,items in PAGES:
     path=route(slug);paths.append(path)
-    body=f'<section class="page-hero wrap"><a class="breadcrumb" href="/">Home /</a><p class="eyebrow">{escape(kicker)}</p><h1>{escape(title)}</h1><p class="lead">{escape(desc)}</p></section><section class="section wrap page-content">{cards(items)}</section>'
+    body=f'<section class="page-hero wrap"><a class="breadcrumb" href="/">Home /</a><p class="eyebrow">{escape(kicker)}</p><h1>{escape(title)}</h1><p class="lead">{escape(desc)}</p>{fare_links(slug)}</section><section class="section wrap page-content">{cards(items)}</section>'
     if slug == "services/wheelchair-transportation":
         body += '<section class="section wrap page-content"><div class="area-grid"><div class="hero-art vehicle-photo"><img src="/assets/ride-primetime-ramp.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Rear of the Ride Primetime van with its access ramp extended and a wheelchair beside it"></div><div><p class="eyebrow">OUR WHEELCHAIR-ACCESSIBLE VAN</p><h2>Plan a ride that fits.</h2><p>Discuss your wheelchair dimensions, boarding needs and any accompanying passenger before booking. Equipment fit and the assistance needed for your trip are confirmed directly.</p></div></div></section>'
     if slug == "services":
@@ -228,11 +251,15 @@ reconcile_article_output(PUBLIC,article_paths)
 paths.extend(article_paths)
 article_sitemap_link='<li><a href="/articles/">Articles</a></li>' if published_articles(ARTICLES) else ''
 links=''.join(f'<li><a href="{route(s)}">{escape(PAGE_TITLES.get(s,t))}</a></li>' for s,t,*_ in PAGES)
+links += f'<li><a href="{COST_PATH}">{COST_TITLE}</a></li>'
 write('/sitemap/',document('All pages','Browse Ride Primetime service and contact information.','/sitemap/',f'<section class="page-hero wrap"><p class="eyebrow">EXPLORE</p><h1>Find your next step.</h1></section><section class="section wrap prose"><ul class="site-map"><li><a href="/">Home</a></li><li><a href="/our-vehicle/">Explore our vehicles</a></li>{links}{article_sitemap_link}<li><a href="/privacy-policy/">Privacy policy</a></li></ul></section>'));paths.append('/sitemap/')
 (PUBLIC/'404.html').write_text(document('Page not found','Find your way back to Ride Primetime.','/404.html','<section class="page-hero wrap"><p class="eyebrow">404</p><h1>Let’s get you back<br>on the right route.</h1><p>This page could not be found.</p><a class="button" href="/">Return home</a></section>'),encoding='utf-8')
+UPDATED_PAGES = AREA_PATHS | {COST_PATH, COMPARE_PATH, '/', route('services'), route('book-today'),
+                             route(PRICING_SLUG), '/sitemap/', *(route(slug) for slug in QUOTE_LINKS)}
+
 def sitemap_entry(path):
     modified = '2026-12-17'
-    lastmod = f'<lastmod>{modified}</lastmod>' if path in AREA_PATHS else ''
+    lastmod = f'<lastmod>{modified}</lastmod>' if path in UPDATED_PAGES else ''
     return f'<url><loc>{ORIGIN}{path}</loc>{lastmod}</url>'
 
 (PUBLIC/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(sitemap_entry(p) for p in paths)+'</urlset>',encoding='utf-8')

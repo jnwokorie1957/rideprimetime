@@ -5,6 +5,15 @@ They describe destinations, never a partnership or guaranteed route.
 """
 
 CONTENT = {
+    'services/wheelchair-transportation': (
+        'Wheelchair transportation in Houston', 'WHEELCHAIR VAN RIDES',
+        'Need a wheelchair van for a Houston appointment? Check boarding help, chair fit, your pickup entrance and the private-pay fare for both directions.',
+        [
+            ('Can I stay in my wheelchair?', 'Tell us if you plan to travel in a manual or power chair. Have the overall width and length ready, including footrests or other attachments. We’ll check the van, ramp and space needed for your trip.'),
+            ('Where will the driver meet me?', 'Describe the route from the door to the van, including steps, slopes and gates. Ask which parts the driver can help with and who will meet you inside the destination. Agree on a pickup point the van can reach.'),
+            ('Can someone ride with me?', 'Let us know how many passengers will come each way. If a relative plans to meet you at the clinic and ride back, confirm their seat and the return fare before booking.'),
+            ('What if the appointment runs late?', 'Ask the clinic which door to use when you leave. Agree on who will call, how much notice to give and what changes to pickup timing could mean for your quote.'),
+        ]),
     'service-areas-covered': (
         'Wheelchair and ambulatory transportation in Houston and Bellaire', 'SERVICE AREAS',
         'Find wheelchair and ambulatory transportation by Houston neighborhood or in Bellaire. Check private-pay fares for dialysis, surgery pickup and clinic visits.',
@@ -25,32 +34,33 @@ CONTENT = {
             ('Ask for your private-pay quote', 'Call with the date, pickup and destination areas, arrival time, mobility needs and return plan. Confirm the fare and cancellation terms directly. Please do not email medical records or insurance numbers.'),
         ]),
     'services/dialysis-and-reoccuring-transportation': (
-        'Plan dialysis and recurring rides in Houston.', 'DIALYSIS & RECURRING APPOINTMENTS',
-        'Discuss private-pay wheelchair or ambulatory transportation for a repeating Houston appointment schedule. Each date and return trip needs confirmation; one accepted ride does not reserve a recurring slot.',
+        'Dialysis transportation in Houston', 'RECURRING APPOINTMENTS',
+        'Plan private-pay wheelchair or ambulatory rides to dialysis in Houston. Ask for a weekly quote and confirm each visit, return pickup and schedule change.',
         [
             ('Build a complete weekly request', 'Have the center name, pickup area, required arrival time, days of the week and first and last dates ready. Share holiday changes and appointments that run on a different schedule. We review the series for scheduling and trip suitability.'),
-            ('Coordinate the return with the center', 'Ask the center how it communicates that a passenger is ready to leave. Agree on a pickup location and contact process before travel. A treatment schedule is not a guaranteed finish time, and an immediate return cannot be assumed.'),
+            ('What if dialysis ends later than expected?', 'Suppose your usual pickup is at 11 a.m. but the center expects you to be ready closer to noon. Agree in advance on who will call us, which exit to use and how to confirm a new time. Ask whether the change affects the fare.'),
+            ('Can I book just the rides home?', 'If someone drives you to the center on Monday, Wednesday and Friday, ask for three one-way pickups. If you also need a ride there on Friday, request a round trip for that date and a one-way return for each of the others.'),
             ('Plan for changing mobility needs', 'Discuss whether the passenger travels in a wheelchair or walks with assistance, along with any companion. If needs change, contact us before the next ride so suitability can be reviewed. Clinical questions and treatment decisions belong with the care team.'),
             ('Confirm dates, fares and changes', 'Request a quote for the proposed schedule and ask how cancellations, missed visits, waiting and rescheduling are handled. Keep a record of the dates actually accepted. This is private-pay transportation; insurance or Medicaid reimbursement is not promised.'),
             ('Keep a workable backup plan', 'Ask the center or your support person about alternatives if a trip cannot be accepted or the schedule changes. Confirm the full route and requested schedule before booking. Call 911 for a medical emergency.'),
         ]),
     'services/hospital-transport-for-outpatient-services': (
-        'Plan the ride around your hospital visit.', 'HOSPITAL OUTPATIENT TRANSPORTATION',
+        'Houston hospital pickup after an outpatient visit', 'HOSPITAL OUTPATIENT TRANSPORTATION',
         'Arrange Houston wheelchair or ambulatory transportation for a planned hospital outpatient visit. Building access and return coordination matter as much as the street address.',
         [
             ('Identify the actual destination', 'Confirm the building name, street address, department, floor or suite and approved drop-off entrance with the hospital. A large campus may have several entrances; a general hospital name is not enough to agree on a meeting point.'),
             ('Use the check-in time', 'Discuss when the hospital wants you to arrive, rather than relying only on the procedure time. Ask about wheelchair access between the entrance and department and arrange any needed assistance inside the building separately.'),
-            ('Coordinate release and return', 'Ask the department who can confirm that you are ready to leave and which exit to use. Discuss an uncertain finish time before booking. Our driver is not a clinical escort and does not determine whether you are ready for discharge.'),
+            ('What if I leave through a different entrance?', 'For example, your ride may drop you at the main lobby for imaging, but staff may direct you to a discharge exit across campus. Have your companion confirm the building, street and passenger pickup door with us before leaving the department.'),
             ('Confirm the whole journey', 'Agree on pickup, return, companion arrangements and private-pay pricing. If the hospital requires a responsible adult after sedation, arrange that person separately; booking a driver does not automatically satisfy the requirement.'),
         ]),
     'services/outpatient-transportation': (
-        'A practical plan for outpatient and day-surgery rides.', 'OUTPATIENT & DAY SURGERY',
-        'Plan private-pay transportation to Houston outpatient clinics and ambulatory surgery centers. Discuss ambulatory or wheelchair needs, the facility\'s arrival instructions and the trip home before confirming.',
+        'Transportation home after outpatient surgery in Houston', 'OUTPATIENT & DAY SURGERY',
+        'Arrange a private-pay wheelchair or ambulatory ride after a Houston procedure. Confirm the facility’s escort rules, companion seating and return pickup window.',
         [
             ('Before booking a day-surgery ride', 'Ask the center for its check-in time, exact entrance and transportation or escort requirements. Tell Ride Primetime about boarding needs and any adult traveling with you. The center must approve your discharge arrangement; transportation alone does not guarantee acceptance.'),
             ('Separate the driver from the responsible adult', 'A driver does not automatically satisfy a surgery center\'s responsible-adult discharge requirement. Ask whether your adult must check in, remain on site, accompany you home or stay with you afterward. Arrange the required person separately and follow the center\'s instructions.'),
             ('Use the correct campus', 'Kelsey-Seybold lists several ambulatory surgery campuses, so confirm the exact campus on your appointment instructions. Its directory lists Bay Area ASC as opening in 2027; do not treat it as a currently open surgery destination.'),
-            ('Agree on a variable return', 'Procedure and recovery times can change. Discuss who will call when you are ready, the pickup point and how waiting or rescheduling affects the quote. Confirm the return pickup plan in advance, including how to handle a changing procedure end time.'),
+            ('How do I book without a release time?', 'For example, the center may ask you to arrive at 7 a.m. and give you a release window of 11 a.m. to 1 p.m. Ask whether a return in that window is available. Agree on when your companion should call and how a delay would affect the pickup and fare.'),
             ('For appointments without sedation', 'Clinic reviews, imaging and other outpatient visits still need an agreed arrival and return plan. Confirm mobility and access needs directly. Keep medical records out of email and use the facility for clinical instructions.'),
         ]),
     'services/texas-medical-center-transportation': (
