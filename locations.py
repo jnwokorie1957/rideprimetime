@@ -5,7 +5,7 @@ LOCATIONS = {
         "name": "Houston",
         "trip_guide": ("texas-medical-center-transportation", "Plan transportation to the Texas Medical Center"),
         "title": "Wheelchair and medical appointment transportation in Houston",
-        "intro": "Plan a private-pay wheelchair or ambulatory ride across Houston, including Texas Medical Center appointments. Ask for a quote for your pickup and return.",
+        "intro": "Need wheelchair transportation in Houston? Call about a private-pay ride to the Texas Medical Center, a same-day opening or a return after a procedure.",
         "sections": [
             (
                 "Where can I request a ride in Houston?",
@@ -41,7 +41,7 @@ LOCATIONS = {
         "name": "Southwest Houston",
         "trip_guide": ("dialysis-and-reoccuring-transportation", "Arrange dialysis and recurring transportation"),
         "title": "Southwest Houston wheelchair and dialysis transportation",
-        "intro": "Ask about a private-pay wheelchair or ambulatory ride in Southwest Houston for dialysis, clinic visits or rehabilitation. Check dates and the return fare.",
+        "intro": "Get a private-pay quote for dialysis transportation from Alief or Sharpstown. Plan recurring wheelchair or ambulatory rides and late pickups in Southwest Houston.",
         "sections": [
             (
                 "Pickups in Southwest Houston",
@@ -77,7 +77,7 @@ LOCATIONS = {
         "name": "Southeast Houston",
         "trip_guide": ("outpatient-transportation", "Plan an outpatient or day-surgery ride"),
         "title": "Southeast Houston wheelchair and outpatient transportation",
-        "intro": "Arrange a private-pay ride to a Southeast Houston clinic or outpatient visit. Confirm wheelchair or ambulatory pickup, your check-in time and the ride home.",
+        "intro": "Plan a ride home after an outpatient procedure in Southeast Houston. Confirm wheelchair access, your companion’s seat and private-pay return arrangements.",
         "sections": [
             (
                 "Gulfgate and Astoria Boulevard appointments",
@@ -113,7 +113,7 @@ LOCATIONS = {
         "name": "Bellaire",
         "trip_guide": ("wheelchair-transportation", "Check wheelchair vehicle fit and boarding"),
         "title": "Bellaire wheelchair and senior appointment transportation",
-        "intro": "Request a private-pay wheelchair or ambulatory ride in Bellaire, TX 77401. Plan a senior’s appointment, a community outing or a round trip into Houston.",
+        "intro": "Arrange a private-pay wheelchair or ambulatory ride from Bellaire, TX 77401. Ask about a companion seat and the round-trip fare to the Texas Medical Center.",
         "sections": [
             (
                 "Picking up a rider in Bellaire",
@@ -149,7 +149,7 @@ LOCATIONS = {
         "name": "West Houston / Memorial",
         "trip_guide": ("hospital-transport-for-outpatient-services", "Arrange hospital transportation for an outpatient visit"),
         "title": "West Houston wheelchair rides to Memorial City appointments",
-        "intro": "Plan private-pay wheelchair or ambulatory transportation in West Houston and Memorial. Check the Memorial City entrance, outpatient pickup and return fare.",
+        "intro": "Plan a private-pay wheelchair ride in West Houston. Find the correct Memorial City building on Frostwood Drive and confirm your pickup after an appointment.",
         "sections": [
             (
                 "Appointments at Memorial City in 77024",
@@ -185,7 +185,7 @@ LOCATIONS = {
         "name": "North / Northwest Houston",
         "trip_guide": ("rehabilitation-appointment-transportation", "Plan rides to rehabilitation appointments"),
         "title": "North and Northwest Houston wheelchair and medical rides",
-        "intro": "Request private-pay wheelchair or ambulatory transportation in North and Northwest Houston for a clinic visit, recurring rehabilitation or surgery pickup.",
+        "intro": "Ask about wheelchair or ambulatory rides in North and Northwest Houston. Check private-pay fares for recurring therapy near Willowbrook or surgery pickup.",
         "sections": [
             (
                 "Willowbrook or Northwest Health Center?",

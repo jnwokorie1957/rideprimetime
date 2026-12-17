@@ -8,6 +8,7 @@ from pathlib import Path
 from html import escape
 import re
 from urllib.parse import urlsplit
+from ride_cost import COMPARE_PATH, COST_PATH
 
 def load_article():
     text=(Path(__file__).parent/'content'/'smarter-medical-transportation-iteration.md').read_text(encoding='utf-8')
@@ -73,9 +74,9 @@ ARTICLES = (load_article(), load_checklist(),
         "Plan a Houston family visit with questions about the host's space, arrival access, destination help, belongings and a separately agreed return ride.",
         '2026-11-05', published_on='2026-11-05'),
     load_planning_article('comparing-private-pay-medical-ride-quotes-houston',
-        'Wheelchair Transportation Cost in Houston: How to Get a Quote',
+        'How to Compare Private-Pay Medical Ride Quotes in Houston',
         'Get and compare a private-pay wheelchair ride quote in Houston. Check one-way or round-trip pricing, pickup details, waiting and cancellation terms.',
-        '2026-11-18', published_on='2026-11-15', modified_on='2026-11-18'),
+        '2026-11-18', published_on='2026-11-15', modified_on='2026-12-17'),
     load_planning_article('model-pickup-access-as-a-report-about-a-route',
         'Model Pickup Access as a Report About a Route',
         'Track the route between a specific entrance and loading zone, and flag wheelchair pickup access reports that are stale or disagree.',
@@ -166,6 +167,8 @@ def render_articles(articles, document, write):
         modified=escape(article.get('modified_on',''))
         update_note=' Updated <time datetime="'+modified+'">'+modified+'</time>.' if modified else ''
         intro=''.join(block(p) for p in article.get('intro',[]))
+        if path == COMPARE_PATH:
+            intro += f'<p><a href="{COST_PATH}">Use your quoted prices to plan a Houston wheelchair ride budget</a>.</p>'
         sections=''.join('<h2 id="section-'+str(i)+'">'+escape(h)+'</h2>'+''.join(block(p) for p in paragraphs)
                          for i,(h,paragraphs) in enumerate(article['sections'],1))
         contents='<nav class="article-toc" aria-label="In this article"><p class="article-toc-label">In this article</p><ol>'+''.join(
