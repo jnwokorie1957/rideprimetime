@@ -174,22 +174,19 @@ def render_articles(articles, document, write):
                         for label,url in article['sources'])
         references='<h2>Sources</h2><ul>'+sources+'</ul>' if sources else ''
         disclosure='<p class="fine">'+escape(article['ai_disclosure'])+'</p>' if article.get('ai_disclosure') else ''
-        structured=''
-        article_attributes=''
-        if article.get('publisher'):
-            article_attributes=' itemscope itemtype="https://schema.org/Article"'
-            structured=('<meta itemprop="headline" content="'+title+'">'
-                        '<meta itemprop="datePublished" content="'+published+'">'
-                        '<meta itemprop="url" content="https://www.rideprimetime.net'+path+'">'
-                        '<span itemprop="publisher" itemscope itemtype="https://schema.org/Organization">'
-                        '<meta itemprop="name" content="'+escape(article['publisher'],quote=True)+'"></span>')
-        if modified and article.get('publisher'):
+        publisher=article.get('publisher') or 'Primetime Medical Transportation'
+        author='Jeremy Nwokorie'
+        article_attributes=' itemscope itemtype="https://schema.org/Article"'
+        structured=('<meta itemprop="headline" content="'+title+'">'
+                    '<meta itemprop="datePublished" content="'+published+'">'
+                    '<meta itemprop="url" content="https://www.rideprimetime.net'+path+'">'
+                    '<span itemprop="publisher" itemscope itemtype="https://schema.org/Organization">'
+                    '<meta itemprop="name" content="'+escape(publisher,quote=True)+'"></span>'
+                    '<span itemprop="author" itemscope itemtype="https://schema.org/Person">'
+                    '<meta itemprop="name" content="'+escape(author,quote=True)+'"></span>')
+        if modified:
             structured+='<meta itemprop="dateModified" content="'+modified+'">'
-        author=article.get('author')
-        if author:
-            structured+=('<span itemprop="author" itemscope itemtype="https://schema.org/Person">'
-                         '<meta itemprop="name" content="'+escape(author,quote=True)+'"></span>')
-        byline='Written by '+escape(author) if author else 'Published by Robert, CTO of Primetime Medical Transportation'
+        byline='Written by '+escape(author)
         body=('<section class="page-hero wrap article-hero"><a class="breadcrumb" href="/articles/">Articles /</a>'
               '<p class="eyebrow">RIDE PRIMETIME ARTICLES</p><h1>'+title+'</h1><p class="lead">'+summary+'</p>'
               '<div class="article-meta"><p class="fine">'+byline+'</p>'
