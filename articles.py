@@ -194,7 +194,7 @@ def render_articles(articles, document, write):
               '<article class="section wrap prose article-prose"'+article_attributes+'>'+structured+intro+contents+sections+references+disclosure+'<p class="article-back"><a href="/articles/">Back to all articles <span aria-hidden="true">↗</span></a></p></article>')
         write(path,article_document(document,article.get('seo_title',article['title']),article['summary'],path,body))
         paths.append(path)
-        items.append('<li><p class="article-card-meta">Article <span aria-hidden="true">·</span> <time datetime="'+published+'">'+published+'</time></p><h2><a href="'+path+'">'+title+'<span class="article-card-arrow" aria-hidden="true">↗</span></a></h2><p>'+summary+'</p></li>')
+        items.append('<li><p class="article-card-meta">Article <span aria-hidden="true">·</span> <time datetime="'+published+'">'+published+'</time></p><h2><a href="'+path+'">'+title+'<span class="article-card-arrow" aria-hidden="true">↗</span></a></h2><p class="article-card-meta">'+byline+'</p><p>'+summary+'</p></li>')
     index='/articles/'
     write(index,article_document(document,'Articles','Planning and service perspectives from Ride Primetime.',index,
           '<section class="page-hero wrap article-hero"><a class="breadcrumb" href="/">Home /</a><p class="eyebrow">ARTICLES</p>'
