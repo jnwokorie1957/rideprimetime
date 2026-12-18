@@ -23,6 +23,7 @@ class ArticleBylineTest(unittest.TestCase):
         paths = render_articles(entries,
                                 lambda title, summary, path, body: '<head></head>' + body,
                                 pages.__setitem__)
+        self.assertEqual(pages['/articles/'].count('Written by Jeremy Nwokorie'), len(entries))
         for entry in entries:
             path = '/articles/' + entry['slug'] + '/'
             self.assertIn(path, paths)
