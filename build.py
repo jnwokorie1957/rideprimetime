@@ -150,11 +150,16 @@ def area_schema(path, title, description):
 
 def trip_answer(key):
     _, question, answer, example, service, article = AREA_QUESTIONS[key]
+    extra = ''
+    if key == 'north-northwest-houston':
+        extra = f'<a href="{route("services/wheelchair-transportation")}">Wheelchair van and boarding options</a>'
+    elif key == 'west-houston-memorial':
+        extra = '<a href="/our-vehicle/">See the van and rear ramp</a>'
     return (f'<section class="wrap prose"><h2>{escape(question)}</h2>'
             f'<p>{escape(answer)}</p><p>{escape(example)}</p><div class="location-links">'
             f'<a href="{route("services/" + service[0])}">{escape(service[1])}</a>'
             f'<a href="/articles/{article[0]}/">{escape(article[1])}</a>'
-            f'<a href="{COST_PATH}">Plan wheelchair ride costs</a></div></section>')
+            f'{extra}<a href="{COST_PATH}">Plan wheelchair ride costs</a></div></section>')
 
 def area_body(slug, title, desc, items):
     is_hub = slug == AREA_HUB
@@ -250,7 +255,11 @@ article_paths=render_articles(ARTICLES,document,write)
 reconcile_article_output(PUBLIC,article_paths)
 paths.extend(article_paths)
 article_sitemap_link='<li><a href="/articles/">Articles</a></li>' if published_articles(ARTICLES) else ''
-links=''.join(f'<li><a href="{route(s)}">{escape(PAGE_TITLES.get(s,t))}</a></li>' for s,t,*_ in PAGES)
+MAP_LABELS = {
+    f'{AREA_HUB}/west-houston-memorial': 'West Houston Wheelchair Rides to Memorial City',
+    f'{AREA_HUB}/north-northwest-houston': 'North and Northwest Houston Wheelchair Rides',
+}
+links=''.join(f'<li><a href="{route(s)}">{escape(MAP_LABELS.get(s,PAGE_TITLES.get(s,t)))}</a></li>' for s,t,*_ in PAGES)
 links += f'<li><a href="{COST_PATH}">{COST_TITLE}</a></li>'
 write('/sitemap/',document('All pages','Browse Ride Primetime service and contact information.','/sitemap/',f'<section class="page-hero wrap"><p class="eyebrow">EXPLORE</p><h1>Find your next step.</h1></section><section class="section wrap prose"><ul class="site-map"><li><a href="/">Home</a></li><li><a href="/our-vehicle/">Explore our vehicles</a></li>{links}{article_sitemap_link}<li><a href="/privacy-policy/">Privacy policy</a></li></ul></section>'));paths.append('/sitemap/')
 (PUBLIC/'404.html').write_text(document('Page not found','Find your way back to Ride Primetime.','/404.html','<section class="page-hero wrap"><p class="eyebrow">404</p><h1>Let’s get you back<br>on the right route.</h1><p>This page could not be found.</p><a class="button" href="/">Return home</a></section>'),encoding='utf-8')
@@ -258,7 +267,7 @@ UPDATED_PAGES = AREA_PATHS | {COST_PATH, COMPARE_PATH, '/', route('services'), r
                              route(PRICING_SLUG), '/sitemap/', *(route(slug) for slug in QUOTE_LINKS)}
 
 def sitemap_entry(path):
-    modified = '2026-12-17'
+    modified = '2026-12-22' if path in {route(slug) for slug in MAP_LABELS} else '2026-12-17'
     lastmod = f'<lastmod>{modified}</lastmod>' if path in UPDATED_PAGES else ''
     return f'<url><loc>{ORIGIN}{path}</loc>{lastmod}</url>'
 

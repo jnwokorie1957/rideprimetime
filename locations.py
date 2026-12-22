@@ -148,16 +148,16 @@ LOCATIONS = {
     "west-houston-memorial": {
         "name": "West Houston / Memorial",
         "trip_guide": ("hospital-transport-for-outpatient-services", "Arrange hospital transportation for an outpatient visit"),
-        "title": "West Houston wheelchair rides to Memorial City appointments",
-        "intro": "Plan a private-pay wheelchair ride in West Houston. Find the correct Memorial City building on Frostwood Drive and confirm your pickup after an appointment.",
+        "title": "Wheelchair transportation in West Houston and Memorial City",
+        "intro": "Plan a private-pay wheelchair ride to a Memorial City appointment. Check the entrance on Frostwood Drive, arrange the return and ask for a West Houston quote.",
         "sections": [
             (
                 "Appointments at Memorial City in 77024",
                 "Memorial Hermann Memorial City’s East Tower is at 921 Gessner Road. A referral may instead name a medical plaza on Gessner or Frostwood. Read us the full street number and building name so your West Houston ride ends at the correct entrance.",
             ),
             (
-                "Outpatient visits at West Pavilion",
-                "The hospital directs outpatient visitors toward the West Pavilion side of the campus along Frostwood Drive. Ask your department for the passenger drop-off point and discharge exit. A return from the pavilion may use a different entrance from your morning visit.",
+                "What will a round trip cost?",
+                "Ask for a quote for your pickup ZIP, check-in time and return window. For example, “I need a wheelchair van to West Pavilion by 8 a.m. and a ride back with my daughter. What does the price include if discharge runs late?”",
             ),
             (
                 "When an appointment includes a second stop",
@@ -172,8 +172,8 @@ LOCATIONS = {
                 "Tell us if you’ll travel seated in your wheelchair or transfer to a vehicle seat. Give the dimensions of a power chair if available and describe any boarding help you’ll need. We check the fit before confirming a Memorial-area pickup.",
             ),
             (
-                "Availability for your West Houston route",
-                "Call 713-423-4430 with the pickup ZIP, appointment time and building on your instructions. Ask for a one-way or round-trip price and agree how a late release affects waiting and return pickup. Reservations depend on the date and complete route.",
+                "Can I request a same-day pickup?",
+                "Call 713-423-4430 to check availability before you leave for the appointment. If you already have a ride there, give the return entrance, the earliest time you could be ready and the ZIP you’re going to. Wait for us to confirm the vehicle and pickup.",
             ),
         ],
         "source": ("Memorial Hermann Memorial City patient entrances and parking", "https://memorialhermann.org/locations/memorial-city/patients-visitors"),
@@ -184,28 +184,28 @@ LOCATIONS = {
     "north-northwest-houston": {
         "name": "North / Northwest Houston",
         "trip_guide": ("rehabilitation-appointment-transportation", "Plan rides to rehabilitation appointments"),
-        "title": "North and Northwest Houston wheelchair and medical rides",
-        "intro": "Ask about wheelchair or ambulatory rides in North and Northwest Houston. Check private-pay fares for recurring therapy near Willowbrook or surgery pickup.",
+        "title": "Medical transportation in North and Northwest Houston",
+        "intro": "Ask about private-pay wheelchair rides to Willowbrook, recurring therapy trips and pickup after a procedure at Kelsey-Seybold’s North Houston Campus.",
         "sections": [
             (
                 "Willowbrook or Northwest Health Center?",
                 "Houston Methodist Willowbrook Hospital is at 18220 State Highway 249 in 77070. Harris Health’s Northwest Health Center is at 1100 West 34th Street in 77018. Give us the name and address from your appointment so we can plan the correct route.",
             ),
             (
-                "Surgery pickup at the North Houston Campus",
-                "Kelsey-Seybold’s North Houston surgery campus is at 15655 Cypress Woods Medical Drive in 77014. Ask the surgery team which exit to use at discharge and whether a responsible adult must accompany you. Tell us who will meet you there.",
+                "What should I say when I call?",
+                "“My procedure is at the North Houston Campus. My sister will meet me there and ride back with me. I’ll stay in my wheelchair. Can you check space for both of us and quote the trip home if the release time changes?”",
             ),
             (
-                "Can I book rides to recurring rehabilitation?",
-                "For therapy visits, give us the center address, first visit, weekly schedule and expected finish times. If an evaluation or follow-up uses another location, flag that date. Staff will tell you which outward and return trips are available.",
+                "How do I book recurring transportation to therapy?",
+                "List the first evaluation separately. If it’s at Willowbrook and the next visits are on West 34th Street, request a quote for each route. For two weekly visits with a ride home each time, ask us to confirm all four one-way trips.",
             ),
             (
                 "Getting to the right building at Willowbrook",
                 "Check the hospital’s campus map against the department on your appointment notice. If you will board in a wheelchair after the visit, ask the department for the accessible passenger exit and share that meeting point when arranging your return.",
             ),
             (
-                "Mobility equipment on the return trip",
-                "Let us know whether you’ll stay in your wheelchair or transfer to a passenger seat. If a companion is bringing a walker, folding chair or another item home from the visit, mention it in time for us to check vehicle space.",
+                "Wheelchair or ambulatory transportation?",
+                "Tell us whether you’ll ride in your chair or use a passenger seat. If you need a wheelchair space only on the way home, mention it when requesting the quote. Include your chair dimensions, any walker and the number of companions.",
             ),
             (
                 "How do I check the fare and schedule?",
@@ -214,6 +214,7 @@ LOCATIONS = {
         ],
         "source": ("Houston Methodist Willowbrook location and campus map", "https://www.houstonmethodist.org/locations/willowbrook/"),
         "extra_sources": (
+            ("Kelsey-Seybold North Houston Campus Surgery Center directions", "https://www.kelsey-seybold.com/find-a-location/north-houston-campus-surgery-center"),
             ("Harris Health Northwest Health Center location", "https://www.harrishealth.org/locations-hh/Pages/northwest-health-center.aspx"),
         ),
     },
