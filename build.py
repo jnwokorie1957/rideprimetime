@@ -256,6 +256,10 @@ reconcile_article_output(PUBLIC,article_paths)
 paths.extend(article_paths)
 article_sitemap_link='<li><a href="/articles/">Articles</a></li>' if published_articles(ARTICLES) else ''
 MAP_LABELS = {
+    f'{AREA_HUB}/bellaire': 'Bellaire, TX Wheelchair and Senior Transportation',
+    f'{AREA_HUB}/southeast-houston': 'Southeast Houston Rides Home After Surgery',
+    f'{AREA_HUB}/southwest-houston': 'Southwest Houston Dialysis and Wheelchair Rides',
+    f'{AREA_HUB}/houston': 'Wheelchair Transportation in Houston, TX',
     f'{AREA_HUB}/west-houston-memorial': 'West Houston Wheelchair Rides to Memorial City',
     f'{AREA_HUB}/north-northwest-houston': 'North and Northwest Houston Wheelchair Rides',
 }

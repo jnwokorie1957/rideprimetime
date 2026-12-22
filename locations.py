@@ -4,8 +4,8 @@ LOCATIONS = {
     "houston": {
         "name": "Houston",
         "trip_guide": ("texas-medical-center-transportation", "Plan transportation to the Texas Medical Center"),
-        "title": "Wheelchair and medical appointment transportation in Houston",
-        "intro": "Need wheelchair transportation in Houston? Call about a private-pay ride to the Texas Medical Center, a same-day opening or a return after a procedure.",
+        "title": "Wheelchair transportation in Houston for medical appointments",
+        "intro": "Check same-day wheelchair transportation in Houston. Ask for a private-pay quote to the Texas Medical Center, including a return from a different building.",
         "sections": [
             (
                 "Where can I request a ride in Houston?",
@@ -40,8 +40,8 @@ LOCATIONS = {
     "southwest-houston": {
         "name": "Southwest Houston",
         "trip_guide": ("dialysis-and-reoccuring-transportation", "Arrange dialysis and recurring transportation"),
-        "title": "Southwest Houston wheelchair and dialysis transportation",
-        "intro": "Get a private-pay quote for dialysis transportation from Alief or Sharpstown. Plan recurring wheelchair or ambulatory rides and late pickups in Southwest Houston.",
+        "title": "Recurring dialysis and wheelchair transportation in Southwest Houston",
+        "intro": "Plan private-pay dialysis rides from Alief or Sharpstown. Count the trips you need each week and check wheelchair availability and late returns in Southwest Houston.",
         "sections": [
             (
                 "Pickups in Southwest Houston",
@@ -76,8 +76,8 @@ LOCATIONS = {
     "southeast-houston": {
         "name": "Southeast Houston",
         "trip_guide": ("outpatient-transportation", "Plan an outpatient or day-surgery ride"),
-        "title": "Southeast Houston wheelchair and outpatient transportation",
-        "intro": "Plan a ride home after an outpatient procedure in Southeast Houston. Confirm wheelchair access, your companion’s seat and private-pay return arrangements.",
+        "title": "Wheelchair rides home after a procedure in Southeast Houston",
+        "intro": "Arrange private-pay transportation after a procedure in Southeast Houston. Check the hospital pickup window, wheelchair access and space for a companion.",
         "sections": [
             (
                 "Gulfgate and Astoria Boulevard appointments",
@@ -112,8 +112,8 @@ LOCATIONS = {
     "bellaire": {
         "name": "Bellaire",
         "trip_guide": ("wheelchair-transportation", "Check wheelchair vehicle fit and boarding"),
-        "title": "Bellaire wheelchair and senior appointment transportation",
-        "intro": "Arrange a private-pay wheelchair or ambulatory ride from Bellaire, TX 77401. Ask about a companion seat and the round-trip fare to the Texas Medical Center.",
+        "title": "Wheelchair and senior transportation from Bellaire, TX",
+        "intro": "Request a private-pay wheelchair ride from Bellaire, TX 77401 to the Texas Medical Center. Check the round-trip quote with a companion joining for the ride home.",
         "sections": [
             (
                 "Picking up a rider in Bellaire",
