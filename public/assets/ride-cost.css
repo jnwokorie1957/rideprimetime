@@ -1,0 +1,46 @@
+.cost-intro { padding-block: clamp(2rem, 5vw, 4.25rem); }
+.cost-trail { font-size: .875rem; color: var(--muted); margin-bottom: 2rem; }
+.cost-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.cost-intro h1 { font-size: clamp(2.35rem, 4.6vw, 4.5rem); text-wrap: balance; }
+.cost-intro .lead { font-size: clamp(1.1rem, 1.45vw, 1.25rem); }
+.cost-band { background: var(--pale); padding-block: clamp(2.25rem, 5vw, 4.75rem); }
+.cost-band h2, .cost-questions h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); margin-bottom: 1.3rem; }
+.cost-private { font-size: .94rem; color: var(--muted); margin-bottom: 0; }
+.cost-panel { background: var(--paper); padding: clamp(1.25rem, 3vw, 2.4rem); border-radius: var(--radius); border: 1px solid var(--line); }
+.cost-panel h3, .cost-questions h3, .cost-examples h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: 1rem; }
+.cost-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cost-inputs label { display: flex; flex-direction: column; justify-content: space-between; font-size: .94rem; font-weight: 650; }
+.cost-inputs input {
+  padding: .7rem;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  width: 100%;
+  margin-top: .35rem;
+  border: 1px solid #7589a0;
+  border-radius: .6rem;
+  color: var(--ink);
+}
+.cost-inputs input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cost-inputs input[aria-invalid="true"] { border-color: var(--red); }
+.cost-results { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.15rem; font-size: .95rem; }
+.cost-results strong { display: block; font-size: 1.3rem; margin-bottom: .35rem; }
+.cost-reset { padding: .7rem 0; font-size: .94rem; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .2em; color: var(--blue); cursor: pointer; }
+.cost-questions { padding-bottom: 2rem; }
+.cost-questions .location-links { margin-top: 1.35rem; }
+.cost-examples h3 { margin-top: 1.75rem; }
+.cost-examples p a, .cost-trail a { color: var(--blue); text-underline-offset: .2em; }
+@media (max-width: 880px) {
+  .cost-grid { grid-template-columns: minmax(0, 1fr); }
+  .cost-intro .hero-art { max-width: 100%; }
+}
+@media (max-width: 540px) {
+  .cost-intro h1 { font-size: clamp(1.95rem, 9vw, 2.75rem); }
+  .cost-inputs { column-gap: .65rem; }
+  .cost-panel { padding: 1rem; }
+  .cost-inputs input { padding-inline: .5rem; }
+  .cost-intro .button, .cost-examples .button { width: 100%; }
+}

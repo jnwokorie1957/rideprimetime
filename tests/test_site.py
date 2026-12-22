@@ -19,10 +19,24 @@ class SiteTests(unittest.TestCase):
         cls.pages={p:Page() for p in PUBLIC.rglob('*.html') if not p.name.startswith('google')}
         for p,parser in cls.pages.items():parser.feed(p.read_text(encoding='utf-8'))
     def test_page_count_and_sitemap(self):
-        self.assertEqual(len(self.pages),43) # 42 canonical routes plus 404
+        self.assertEqual(len(self.pages),44) # 43 canonical routes plus 404
         urls=[e.text for e in ET.parse(PUBLIC/'sitemap.xml').iter() if e.tag.endswith('loc')]
-        self.assertEqual(len(urls),42);self.assertEqual(len(set(urls)),42)
+        self.assertEqual(len(urls),43);self.assertEqual(len(set(urls)),43)
+        self.assertIn('https://www.rideprimetime.net/wheelchair-transportation-cost-houston/',urls)
         for u in urls:self.assertTrue((PUBLIC/urlsplit(u).path.strip('/')/'index.html').is_file(),u)
+    def test_wheelchair_cost_guide_and_planner(self):
+        guide='/wheelchair-transportation-cost-houston/'
+        page=self.pages[PUBLIC/guide.strip('/')/'index.html']
+        self.assertEqual([d.get('value') for t,d in page.tags if t=='input'],['1','0',None,None])
+        self.assertNotRegex(' '.join(page.text),r'\$\s*\d')
+        self.assertIn('tel:+17134234430',page.refs)
+        self.assertIn('/non-emergency-medical-transportation-book-today/',page.refs)
+        areas=PUBLIC/'non-emergency-medical-transportation-service-areas-covered'
+        self.assertEqual(len(list(areas.rglob('index.html'))),7)
+        for path in [*areas.rglob('index.html'), PUBLIC/'index.html', PUBLIC/'sitemap/index.html',
+                     PUBLIC/'non-emergency-medical-transportation-book-today/index.html',
+                     PUBLIC/'articles/comparing-private-pay-medical-ride-quotes-houston/index.html']:
+            self.assertIn(guide,self.pages[path].refs,path)
     def test_all_local_references_resolve(self):
         for p,parser in self.pages.items():
             for u in parser.refs:
